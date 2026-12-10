@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7fb" />
+    <meta name="description" content="A thoughtful collection of handy tools that work right in your browser." />
+    <title>Morrow — Useful things, all in one place</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#" aria-label="Morrow home">
+          <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
+          <span>morrow</span>
+        </a>
+        <div class="side-label">WORKSPACE</div>
+        <nav class="side-nav" aria-label="Main navigation">
+          <button class="nav-link active" data-view="home"><span class="nav-icon">⌂</span> Overview</button>
+          <button class="nav-link" data-view="favorites"><span class="nav-icon">☆</span> Your favorites</button>
+          <button class="nav-link" data-view="recent"><span class="nav-icon">◷</span> Recent files</button>
+        </nav>
+        <div class="side-label category-label">COLLECTIONS <button class="add-category" aria-label="Show all collections">+</button></div>
+        <nav class="side-nav collection-nav" aria-label="Tool collections">
+          <button class="nav-link" data-category="Images"><span class="collection-dot dot-lilac"></span> Images <span class="nav-count">12</span></button>
+          <button class="nav-link" data-category="Text"><span class="collection-dot dot-peach"></span> Text <span class="nav-count">2</span></button>
+          <button class="nav-link" data-category="Developer"><span class="collection-dot dot-blue"></span> Developer <span class="nav-count">3</span></button>
+          <button class="nav-link" data-category="Data"><span class="collection-dot dot-green"></span> Data <span class="nav-count">1</span></button>
+          <button class="nav-link" data-category="Everyday"><span class="collection-dot dot-yellow"></span> Everyday <span class="nav-count">2</span></button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="privacy-card">
+            <div class="privacy-icon">◈</div>
+            <strong>Your files stay yours</strong>
+            <p>Tools run on this device. Your files aren't uploaded anywhere.</p>
+            <span class="privacy-status"><i></i> Private by design</span>
+          </div>
+          <button class="profile-button"><span class="avatar">M</span><span class="profile-text"><strong>My workspace</strong><small>Saved on this device</small></span><span class="profile-menu">···</span></button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu">☰</button>
+          <div class="breadcrumbs">Workspace <span>/</span> <strong id="breadcrumbCurrent">Overview</strong></div>
+          <div class="top-actions">
+            <button class="shortcut-search" id="searchShortcut"><span>⌕</span> Find a tool <kbd>⌘ K</kbd></button>
+            <button class="help-button" aria-label="About Morrow" id="aboutButton">?</button>
+          </div>
+        </header>
+
+        <div class="page-wrap">
+          <section class="welcome-row">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-spark">✳</span> A LITTLE MORE ROOM TO DO</div>
+              <h1>Good tools.<br /><span>Clear head.</span></h1>
+              <p class="welcome-copy">The little helpers that make everyday work feel lighter.<br class="desktop-break" /> Pick one, get it done, get on with your day.</p>
+              <div class="welcome-meta"><span class="live-dot"></span> Ready when you are <span class="meta-divider">·</span> No account needed</div>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+              <div class="art-sun"></div><div class="art-leaf leaf-one"></div><div class="art-leaf leaf-two"></div>
+              <div class="art-card card-back"></div><div class="art-card card-front"><span class="art-card-dot"></span><span class="art-card-line"></span><span class="art-card-line short"></span><span class="art-card-check">✓</span></div>
+              <span class="art-spark spark-one">✦</span><span class="art-spark spark-two">✳</span>
+            </div>
+          </section>
+
+          <section class="drop-panel" id="dropPanel" aria-label="Open a file">
+            <div class="drop-symbol"><span>↥</span></div>
+            <div class="drop-copy"><strong>Start with a file</strong><span>Drop it here and we'll find a good place to begin.</span></div>
+            <button class="button button-dark" id="browseButton">Choose a file <span>↗</span></button>
+            <input id="fileInput" type="file" hidden />
+            <div class="drop-formats"><span>Works with</span><b>JPG</b><b>PNG</b><b>PDF</b><b>CSV</b><b>JSON</b><b>TXT</b><span>and more</span></div>
+          </section>
+          <div id="fileNotice" class="file-notice" hidden></div>
+
+          <section class="tools-section" id="toolsSection">
+            <div class="section-heading">
+              <div><div class="eyebrow small-eyebrow">YOUR TOOLBOX</div><h2 id="toolSectionTitle">A good place to start</h2></div>
+              <div class="section-controls"><label class="inline-search"><span>⌕</span><input id="toolSearch" type="search" placeholder="Search tools" autocomplete="off" /></label><button class="view-toggle" id="viewToggle" aria-label="Toggle compact view">▦</button></div>
+            </div>
+            <div class="category-pills" id="categoryPills" aria-label="Filter tools"></div>
+            <div class="tool-grid" id="toolGrid"></div>
+            <div class="empty-state" id="emptyState" hidden><span>⌕</span><h3>No tools found</h3><p>Try a different search or pick another collection.</p><button class="text-button" id="clearFilters">Clear filters</button></div>
+          </section>
+
+          <section class="bottom-row">
+            <div class="recent-card">
+              <div class="bottom-heading"><div><div class="eyebrow small-eyebrow">PICK UP WHERE YOU LEFT OFF</div><h2>Recent files</h2></div><button class="text-button" id="seeRecent">See all <span>→</span></button></div>
+              <div class="recent-list" id="recentList"></div>
+            </div>
+            <aside class="note-card">
+              <div class="note-top"><span class="note-icon">✳</span><span class="note-tag">A SMALL REMINDER</span></div>
+              <h3>Less busywork.<br />More <em>good work.</em></h3>
+              <p>Simple tools for the in-between moments of your day.</p>
+              <span class="note-decoration">✳</span>
+            </aside>
+          </section>
+          <footer class="footer"><a class="footer-brand" href="#">morrow<span>·</span></a><span>Made for the little things.</span><span class="footer-private"><i></i> Files stay on your device</span></footer>
+        </div>
+      </main>
+    </div>
+
+    <dialog class="tool-dialog" id="toolDialog" aria-labelledby="dialogTitle">
+      <div class="dialog-shell">
+        <header class="dialog-header"><div class="dialog-heading"><span class="dialog-icon" id="dialogIcon"></span><div><div class="dialog-kicker" id="dialogCategory"></div><h2 id="dialogTitle"></h2></div></div><button class="close-dialog" id="closeDialog" aria-label="Close tool">×</button></header>
+        <div class="dialog-body" id="dialogBody"></div>
+      </div>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
