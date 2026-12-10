@@ -4,6 +4,7 @@ Morrow is a static browser-based utility app. It has no server-side runtime,
 package installation, or build step. Image, PDF, and text processing happens
 locally in the browser. PDF tools load the pinned `pdf-lib` browser bundle from
 jsDelivr; document contents are processed locally and are not uploaded.
+Generated PDFs can be previewed in the tool dialog before downloading.
 
 ## Deploy to Vercel
 

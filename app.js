@@ -39,6 +39,7 @@ let activeCategory = "All tools";
 let activeView = "home";
 let toastTimer;
 let imageObjectUrl = null;
+let pdfPreviewUrl = null;
 let showAllRecent = false;
 
 function getStored(key, fallback) {
@@ -318,7 +319,8 @@ function openPdfTool(tool, initialFile) {
     <label class="drop-small" for="pdfFileInput"><span>↥</span>${selectLabel}<input id="pdfFileInput" type="file" accept="${accept}" ${multiple ? "multiple" : ""} hidden></label>
     <div class="output-box" id="pdfFileSummary"></div>${controls}
     <div class="tool-actions"><button class="action-button primary" id="runPdfTool">${actionLabel}</button></div>
-    <div class="output-box" id="pdfOutput" aria-live="polite"></div>`;
+    <div class="output-box" id="pdfOutput" aria-live="polite"></div>
+    <section class="pdf-preview" id="pdfPreview" aria-label="PDF result preview" hidden></section>`;
 
   let files = initialFile ? [initialFile] : [];
   const fileInput = document.getElementById("pdfFileInput");
@@ -337,17 +339,44 @@ function openPdfTool(tool, initialFile) {
     result.classList.remove("error");
     result.textContent = message;
   };
+  const preview = document.getElementById("pdfPreview");
+  const clearPreview = () => {
+    if (pdfPreviewUrl) {
+      URL.revokeObjectURL(pdfPreviewUrl);
+      pdfPreviewUrl = null;
+    }
+    preview.hidden = true;
+    preview.replaceChildren();
+  };
   const loadDocument = async (pdfFile) => window.PDFLib.PDFDocument.load(await pdfFile.arrayBuffer());
-  const downloadDocument = (bytes, filename) => {
-    const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
-    const anchor = document.createElement("a");
-    anchor.href = url;
-    anchor.download = filename;
-    anchor.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    showToast("Your PDF is ready to download.");
+  const showPdfPreview = (bytes, filename) => {
+    clearPreview();
+    pdfPreviewUrl = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
+    preview.hidden = false;
+
+    const heading = document.createElement("strong");
+    heading.className = "pdf-preview-title";
+    heading.textContent = `Preview: ${filename}`;
+
+    const frame = document.createElement("iframe");
+    frame.className = "pdf-preview-frame";
+    frame.title = `Preview of ${filename}`;
+    frame.src = pdfPreviewUrl;
+
+    const download = document.createElement("a");
+    download.className = "action-button primary pdf-preview-download";
+    download.href = pdfPreviewUrl;
+    download.download = filename;
+    download.textContent = "Download PDF";
+
+    const actions = document.createElement("div");
+    actions.className = "tool-actions";
+    actions.append(download);
+    preview.append(heading, frame, actions);
+    setStatus("Preview ready. Review the PDF, then download it if it looks right.");
   };
   const run = async () => {
+    clearPreview();
     result.textContent = "";
     if (!files.length) { setError("Choose a file to continue."); return; }
     if (files.length > 20) { setError("Choose 20 files or fewer at a time."); return; }
@@ -367,8 +396,8 @@ function openPdfTool(tool, initialFile) {
           const page = pdfDocument.addPage([image.width, image.height]);
           page.drawImage(image, { x: 0, y: 0, width: image.width, height: image.height });
         }
-        downloadDocument(await pdfDocument.save(), "images.pdf");
-        result.textContent = `${files.length} image(s) added to the PDF.`;
+        showPdfPreview(await pdfDocument.save(), "images.pdf");
+        result.textContent = `${files.length} image(s) added to the PDF. Preview it below before downloading.`;
         return;
       }
 
@@ -383,8 +412,8 @@ function openPdfTool(tool, initialFile) {
           const pages = await merged.copyPages(source, Array.from({ length: source.getPageCount() }, (_, index) => index));
           pages.forEach((page) => merged.addPage(page));
         }
-        downloadDocument(await merged.save(), "merged.pdf");
-        result.textContent = `Merged ${files.length} PDF files.`;
+        showPdfPreview(await merged.save(), "merged.pdf");
+        result.textContent = `Merged ${files.length} PDF files. Preview it below before downloading.`;
         return;
       }
 
@@ -413,8 +442,8 @@ function openPdfTool(tool, initialFile) {
         const extracted = await window.PDFLib.PDFDocument.create();
         const pages = await extracted.copyPages(pdfDocument, pageIndices);
         pages.forEach((page) => extracted.addPage(page));
-        downloadDocument(await extracted.save(), "extracted-pages.pdf");
-        result.textContent = `Extracted ${pageIndices.length} page(s).`;
+        showPdfPreview(await extracted.save(), "extracted-pages.pdf");
+        result.textContent = `Extracted ${pageIndices.length} page(s). Preview it below before downloading.`;
       } else if (action === "rotate") {
         const turn = Number(document.getElementById("pdfRotation").value);
         for (const index of pageIndices) {
@@ -422,8 +451,8 @@ function openPdfTool(tool, initialFile) {
           const angle = (page.getRotation().angle + turn) % 360;
           page.setRotation(window.PDFLib.degrees(angle));
         }
-        downloadDocument(await pdfDocument.save(), "rotated.pdf");
-        result.textContent = `Rotated ${pageIndices.length} page(s).`;
+        showPdfPreview(await pdfDocument.save(), "rotated.pdf");
+        result.textContent = `Rotated ${pageIndices.length} page(s). Preview it below before downloading.`;
       } else if (action === "watermark") {
         const text = document.getElementById("pdfWatermarkText").value.trim();
         if (!text) { setError("Enter watermark text first."); return; }
@@ -442,8 +471,8 @@ function openPdfTool(tool, initialFile) {
             rotate: window.PDFLib.degrees(-32)
           });
         }
-        downloadDocument(await pdfDocument.save(), "watermarked.pdf");
-        result.textContent = "Added the watermark to every page.";
+        showPdfPreview(await pdfDocument.save(), "watermarked.pdf");
+        result.textContent = "Added the watermark to every page. Preview it below before downloading.";
       }
     } catch (error) {
       setError(`Couldn't process this file: ${error instanceof Error ? error.message : "Unexpected PDF error."}`);
@@ -451,6 +480,7 @@ function openPdfTool(tool, initialFile) {
   };
 
   fileInput.addEventListener("change", () => {
+    clearPreview();
     files = Array.from(fileInput.files || []);
     showFiles();
     result.textContent = "";
@@ -681,6 +711,7 @@ document.getElementById("closeDialog").addEventListener("click", () => dialog.cl
 dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
 dialog.addEventListener("close", () => {
   if (imageObjectUrl) { URL.revokeObjectURL(imageObjectUrl); imageObjectUrl = null; }
+  if (pdfPreviewUrl) { URL.revokeObjectURL(pdfPreviewUrl); pdfPreviewUrl = null; }
 });
 document.getElementById("seeRecent").addEventListener("click", () => {
   if (!recentFiles.length) { showToast("Your recent files will appear here."); return; }
