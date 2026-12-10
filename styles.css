@@ -35,6 +35,7 @@ button { cursor: pointer; }
 .collection-nav .nav-link { height: 35px; font-size: 12px; }
 .collection-dot { width: 8px; height: 8px; border-radius: 50%; margin: 0 4px; }
 .dot-lilac { background: #a08ce8; }.dot-peach { background: #efa882; }.dot-blue { background: #83aee2; }.dot-green { background: #82c5a5; }.dot-yellow { background: #e9c15f; }
+.dot-rose { background: #da8494; }
 .nav-count { margin-left: auto; color: #b2b3bd; font-size: 10px; }
 .sidebar-bottom { margin-top: auto; }
 .privacy-card { padding: 14px 13px 12px; background: #f8f8fb; border: 1px solid #f0f0f4; border-radius: 11px; }

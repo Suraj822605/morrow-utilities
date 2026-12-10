@@ -8,6 +8,7 @@
     <title>Morrow — Useful things, all in one place</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
   </head>
@@ -27,6 +28,7 @@
         <div class="side-label category-label">COLLECTIONS <button class="add-category" aria-label="Show all collections">+</button></div>
         <nav class="side-nav collection-nav" aria-label="Tool collections">
           <button class="nav-link" data-category="Images"><span class="collection-dot dot-lilac"></span> Images <span class="nav-count">12</span></button>
+          <button class="nav-link" data-category="PDF"><span class="collection-dot dot-rose"></span> PDF <span class="nav-count">6</span></button>
           <button class="nav-link" data-category="Text"><span class="collection-dot dot-peach"></span> Text <span class="nav-count">2</span></button>
           <button class="nav-link" data-category="Developer"><span class="collection-dot dot-blue"></span> Developer <span class="nav-count">3</span></button>
           <button class="nav-link" data-category="Data"><span class="collection-dot dot-green"></span> Data <span class="nav-count">1</span></button>
@@ -112,6 +114,7 @@
       </div>
     </dialog>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+    <script src="app.js" defer></script>
   </body>
 </html>
