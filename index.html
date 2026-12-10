@@ -78,7 +78,7 @@
             <input id="fileInput" type="file" hidden />
             <div class="drop-formats"><span>Works with</span><b>JPG</b><b>PNG</b><b>PDF</b><b>CSV</b><b>JSON</b><b>TXT</b><span>and more</span></div>
           </section>
-          <div id="fileNotice" class="file-notice" hidden></div>
+          <div id="fileNotice" class="file-notice" role="region" aria-label="Detected file and suggested tools" aria-live="polite" hidden></div>
 
           <section class="tools-section" id="toolsSection">
             <div class="section-heading">
@@ -114,6 +114,10 @@
       </div>
     </dialog>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="https://cdn.jsdelivr.net/npm/mammoth@1.9.0/mammoth.browser.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
     <script src="app.js" defer></script>
   </body>

@@ -12,11 +12,64 @@ const tools = [
   { id: "image-palette", name: "Color Palette", description: "Sample the dominant colors in an image.", category: "Images", icon: "◉", tone: "peach", type: "image-action", action: "palette" },
   { id: "image-base64", name: "Image to Base64", description: "Create a data URI from a local image.", category: "Images", icon: "01", tone: "yellow", type: "image-action", action: "base64" },
   { id: "pdf-merge", name: "Merge PDFs", description: "Combine PDF files into one document.", category: "PDF", icon: "＋", tone: "peach", type: "pdf", action: "merge" },
+  { id: "pdf-split", name: "Split PDF", description: "Break a document into smaller PDFs by page count.", category: "PDF", icon: "⫶", tone: "blue", type: "pdf", action: "split" },
   { id: "pdf-extract", name: "Extract PDF Pages", description: "Save selected pages as a new PDF.", category: "PDF", icon: "▣", tone: "blue", type: "pdf", action: "extract" },
+  { id: "pdf-delete", name: "Delete Pages", description: "Remove pages by number or range.", category: "PDF", icon: "−", tone: "peach", type: "pdf", action: "delete" },
+  { id: "pdf-reorder", name: "Reorder Pages", description: "Arrange every page in a new sequence.", category: "PDF", icon: "↕", tone: "lilac", type: "pdf", action: "reorder" },
+  { id: "pdf-duplicate", name: "Duplicate Pages", description: "Repeat selected pages in place.", category: "PDF", icon: "▣", tone: "yellow", type: "pdf", action: "duplicate" },
   { id: "pdf-rotate", name: "Rotate PDF Pages", description: "Rotate all pages or a selected range.", category: "PDF", icon: "⟳", tone: "lilac", type: "pdf", action: "rotate" },
-  { id: "pdf-watermark", name: "Watermark PDF", description: "Add a light text watermark to every page.", category: "PDF", icon: "T", tone: "green", type: "pdf", action: "watermark" },
+  { id: "pdf-reverse", name: "Reverse Pages", description: "Turn a document's page order around.", category: "PDF", icon: "⇄", tone: "blue", type: "pdf", action: "reverse" },
+  { id: "pdf-odd-even", name: "Extract Odd or Even Pages", description: "Save just the odd- or even-numbered pages.", category: "PDF", icon: "▤", tone: "green", type: "pdf", action: "odd-even" },
+  { id: "pdf-watermark", name: "Watermark PDF", description: "Add a sized single or tiled text watermark to selected pages.", category: "PDF", icon: "T", tone: "green", type: "pdf", action: "watermark" },
+  { id: "pdf-page-numbers", name: "Add Page Numbers", description: "Place a page number on every page.", category: "PDF", icon: "№", tone: "lilac", type: "pdf", action: "page-numbers" },
+  { id: "pdf-date", name: "Add Date", description: "Stamp a chosen date onto every page.", category: "PDF", icon: "◷", tone: "yellow", type: "pdf", action: "date" },
+  { id: "pdf-header-footer", name: "Header & Footer", description: "Add a short line of text at the top or bottom.", category: "PDF", icon: "☰", tone: "peach", type: "pdf", action: "header-footer" },
+  { id: "pdf-crop", name: "Crop PDF", description: "Trim page edges by entering crop margins.", category: "PDF", icon: "▧", tone: "blue", type: "pdf", action: "crop" },
+  { id: "pdf-resize", name: "Resize PDF Pages", description: "Set a new page size while fitting the content.", category: "PDF", icon: "⤢", tone: "lilac", type: "pdf", action: "resize" },
+  { id: "pdf-margins", name: "Add Margins", description: "Make room around page content with new margins.", category: "PDF", icon: "□", tone: "green", type: "pdf", action: "margins" },
+  { id: "pdf-nup", name: "N-up PDF", description: "Arrange several pages on each sheet.", category: "PDF", icon: "▦", tone: "yellow", type: "pdf", action: "nup" },
+  { id: "pdf-booklet", name: "Booklet Maker", description: "Impose pages for printing as a folded booklet.", category: "PDF", icon: "▣", tone: "peach", type: "pdf", action: "booklet" },
+  { id: "pdf-front-back", name: "Merge Front & Back Scans", description: "Interleave two scans into one reading-order PDF.", category: "PDF", icon: "⇆", tone: "blue", type: "pdf", action: "front-back" },
   { id: "pdf-info", name: "PDF Inspector", description: "View page count, dimensions and document details.", category: "PDF", icon: "⌕", tone: "yellow", type: "pdf", action: "info" },
   { id: "images-to-pdf", name: "Images to PDF", description: "Bundle PNG and JPEG images into a PDF.", category: "PDF", icon: "▤", tone: "lilac", type: "pdf", action: "images" },
+  { id: "pdf-viewer", name: "PDF Viewer", description: "Open and read a PDF in a private in-app preview.", category: "PDF", icon: "▤", tone: "blue", type: "pdf", action: "viewer" },
+  { id: "pdf-to-images", name: "PDF to Images", description: "Render selected pages as downloadable images.", category: "PDF", icon: "▧", tone: "peach", type: "pdf", action: "to-images" },
+  { id: "pdf-to-jpg", name: "PDF to JPG", description: "Render PDF pages as JPEG images.", category: "PDF", icon: "▧", tone: "yellow", type: "pdf", action: "to-jpg" },
+  { id: "pdf-to-png", name: "PDF to PNG", description: "Render PDF pages as lossless PNG images.", category: "PDF", icon: "▧", tone: "green", type: "pdf", action: "to-png" },
+  { id: "pdf-to-webp", name: "PDF to WebP", description: "Render PDF pages as WebP images where supported.", category: "PDF", icon: "▧", tone: "lilac", type: "pdf", action: "to-webp" },
+  { id: "pdf-to-text", name: "PDF to Text", description: "Extract selectable text from every page.", category: "PDF", icon: "¶", tone: "peach", type: "pdf", action: "to-text" },
+  { id: "pdf-word-counter", name: "PDF Word Counter", description: "Count words and characters in the text layer.", category: "PDF", icon: "№", tone: "blue", type: "pdf", action: "word-counter" },
+  { id: "pdf-to-html", name: "PDF to HTML", description: "Export the text layer as simple semantic HTML.", category: "PDF", icon: "↗", tone: "yellow", type: "pdf", action: "to-html" },
+  { id: "pdf-page-counter", name: "PDF Page Counter", description: "Count pages and see each page's orientation.", category: "PDF", icon: "№", tone: "lilac", type: "pdf", action: "page-counter" },
+  { id: "pdf-page-dimensions", name: "PDF Page Size & Orientation", description: "Inspect each page size, rotation and orientation.", category: "PDF", icon: "⤢", tone: "green", type: "pdf", action: "page-dimensions" },
+  { id: "pdf-metadata", name: "PDF Metadata", description: "View and update standard document properties.", category: "PDF", icon: "⌕", tone: "peach", type: "pdf", action: "metadata" },
+  { id: "pdf-remove-metadata", name: "Remove PDF Metadata", description: "Clear standard document info and XMP metadata.", category: "PDF", icon: "−", tone: "blue", type: "pdf", action: "remove-metadata" },
+  { id: "pdf-flatten", name: "Flatten PDF Form", description: "Turn supported form fields into fixed page content.", category: "PDF", icon: "▤", tone: "yellow", type: "pdf", action: "flatten" },
+  { id: "pdf-size-analyzer", name: "PDF Size Analyzer", description: "Review file size, pages and PDF object composition.", category: "PDF", icon: "◉", tone: "lilac", type: "pdf", action: "size-analyzer" },
+  { id: "pdf-structure", name: "PDF Structure Inspector", description: "Inspect PDF version, forms, annotations and page objects.", category: "PDF", icon: "⌕", tone: "green", type: "pdf", action: "structure" },
+  { id: "pdf-version", name: "PDF Version Checker", description: "Check declared version, encryption and tagged structure.", category: "PDF", icon: "01", tone: "peach", type: "pdf", action: "version" },
+  { id: "pdf-fonts", name: "PDF Font Inspector", description: "List page fonts and identify embedded font programs.", category: "PDF", icon: "A", tone: "blue", type: "pdf", action: "fonts" },
+  { id: "pdf-screenshot", name: "PDF Screenshot", description: "Capture a selected page as a high-resolution PNG.", category: "PDF", icon: "▣", tone: "yellow", type: "pdf", action: "screenshot" },
+  { id: "pdf-organizer", name: "PDF Page Organizer", description: "Reorder pages by entering their new sequence.", category: "PDF", icon: "↕", tone: "peach", type: "pdf", action: "organizer" },
+  { id: "pdf-delete-range", name: "Remove Pages by Range", description: "Drop page ranges such as 2-4 or 9.", category: "PDF", icon: "−", tone: "blue", type: "pdf", action: "delete" },
+  { id: "pdf-annotate", name: "PDF Annotator", description: "Add a text note or translucent highlight to a page.", category: "PDF", icon: "✎", tone: "lilac", type: "pdf", action: "annotate" },
+  { id: "pdf-sign", name: "Sign PDF", description: "Place a typed signature on a selected page.", category: "PDF", icon: "✍", tone: "green", type: "pdf", action: "sign" },
+  { id: "pdf-redact", name: "Redact PDF (secure)", description: "Permanently remove a selected page area by flattening pages.", category: "PDF", icon: "▰", tone: "peach", type: "pdf", action: "redact" },
+  { id: "pdf-compare", name: "Compare PDFs", description: "Compare page counts and rendered page differences.", category: "PDF", icon: "⇆", tone: "blue", type: "pdf", action: "compare" },
+  { id: "pdf-bates", name: "Bates Numbering", description: "Add sequential legal document numbers to each page.", category: "PDF", icon: "№", tone: "yellow", type: "pdf", action: "bates" },
+  { id: "pdf-attachments", name: "PDF Attachment Extractor", description: "List and download files embedded in the PDF.", category: "PDF", icon: "↥", tone: "lilac", type: "pdf", action: "attachments" },
+  { id: "pdf-color-space", name: "PDF Color Space Inspector", description: "Inspect declared page and image color spaces.", category: "PDF", icon: "◉", tone: "green", type: "pdf", action: "color-space" },
+  { id: "pdf-compress", name: "Compress PDF", description: "Reduce file size by rasterizing pages at your chosen quality.", category: "PDF", icon: "◌", tone: "yellow", type: "pdf", action: "compress" },
+  { id: "pdf-editor", name: "PDF Editor", description: "Quickly add a text note or highlight; use the other PDF tools for forms, pages and redaction.", category: "PDF", icon: "✎", tone: "peach", type: "pdf", action: "editor" },
+  { id: "pdf-studio", name: "PDF Studio", description: "A lightweight annotation workspace; signing, watermarking and page tools are available separately.", category: "PDF", icon: "▣", tone: "lilac", type: "pdf", action: "studio" },
+  { id: "pdf-extract-images", name: "Extract PDF Images", description: "Save image objects found on PDF pages as PNG files.", category: "PDF", icon: "▧", tone: "green", type: "pdf", action: "extract-images" },
+  { id: "text-to-pdf", name: "Text to PDF", description: "Create a paginated PDF from a plain-text file.", category: "PDF", icon: "¶", tone: "blue", type: "pdf", action: "text-to-pdf" },
+  { id: "markdown-to-pdf", name: "Markdown to PDF", description: "Create a readable PDF from Markdown text.", category: "PDF", icon: "M", tone: "yellow", type: "pdf", action: "markdown-to-pdf" },
+  { id: "docx-to-pdf", name: "Word to PDF", description: "Convert DOCX text into a selectable, paginated PDF.", category: "PDF", icon: "W", tone: "blue", type: "pdf", action: "docx-to-pdf" },
+  { id: "pptx-to-pdf", name: "PowerPoint to PDF", description: "Convert slide text from a PPTX file into PDF pages.", category: "PDF", icon: "P", tone: "peach", type: "pdf", action: "pptx-to-pdf" },
+  { id: "xlsx-to-pdf", name: "Excel to PDF", description: "Convert spreadsheet and CSV cell values into PDF pages.", category: "PDF", icon: "X", tone: "green", type: "pdf", action: "xlsx-to-pdf" },
+  { id: "html-to-pdf", name: "HTML to PDF", description: "Create a simple PDF from sanitized HTML text.", category: "PDF", icon: "<>", tone: "lilac", type: "pdf", action: "html-to-pdf" },
+  { id: "pdf-presentation", name: "PDF Presentation Mode", description: "Present pages full-screen with keyboard navigation.", category: "PDF", icon: "▶", tone: "yellow", type: "pdf", action: "presentation" },
   { id: "text-analyzer", name: "Text Analyzer", description: "Words, characters, lines and reading time.", category: "Text", icon: "¶", tone: "peach", type: "text" },
   { id: "case-converter", name: "Case Converter", description: "Switch between common text cases.", category: "Text", icon: "Aa", tone: "yellow", type: "case" },
   { id: "json-formatter", name: "JSON Formatter", description: "Format, check and tidy up JSON.", category: "Developer", icon: "{ }", tone: "blue", type: "json" },
@@ -28,6 +81,11 @@ const tools = [
 ];
 
 const categoryNames = ["All tools", "Images", "PDF", "Text", "Developer", "Data", "Everyday"];
+document.querySelectorAll(".collection-nav [data-category]").forEach((item) => {
+  const count = tools.filter((tool) => tool.category === item.dataset.category).length;
+  const badge = item.querySelector(".nav-count");
+  if (badge) badge.textContent = count;
+});
 const grid = document.getElementById("toolGrid");
 const searchInput = document.getElementById("toolSearch");
 const pills = document.getElementById("categoryPills");
@@ -40,6 +98,7 @@ let activeView = "home";
 let toastTimer;
 let imageObjectUrl = null;
 let pdfPreviewUrl = null;
+let pdfOutputUrls = [];
 let showAllRecent = false;
 
 function getStored(key, fallback) {
@@ -135,24 +194,121 @@ function formatBytes(bytes) {
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
   return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
 }
-function guessTool(file) {
-  const name = file.name.toLowerCase();
-  if (file.type.startsWith("image/")) return tools.find((tool) => tool.id === "image-resizer");
-  if (name.endsWith(".pdf") || file.type === "application/pdf") return tools.find((tool) => tool.id === "pdf-info");
-  if (name.endsWith(".json")) return tools.find((tool) => tool.id === "json-formatter");
-  if (name.endsWith(".csv")) return tools.find((tool) => tool.id === "csv-preview");
-  if (/\.(txt|md|log)$/i.test(name) || file.type.startsWith("text/")) return tools.find((tool) => tool.id === "text-analyzer");
-  return null;
+async function detectFileFormat(file) {
+  const header = new Uint8Array(await file.slice(0, 16).arrayBuffer());
+  const extension = file.name.includes(".") ? file.name.split(".").pop().toLowerCase() : "";
+  const ascii = (start, length) => String.fromCharCode(...header.slice(start, start + length));
+  const matches = (signature) => signature.every((byte, index) => header[index] === byte);
+  if (ascii(0, 5) === "%PDF-") return { name: "PDF", family: "pdf", evidence: "file signature" };
+  if (matches([137, 80, 78, 71, 13, 10, 26, 10])) return { name: "PNG image", family: "image", evidence: "file signature" };
+  if (matches([255, 216, 255])) return { name: "JPEG image", family: "image", evidence: "file signature" };
+  if (["GIF87a", "GIF89a"].includes(ascii(0, 6))) return { name: "GIF image", family: "image", evidence: "file signature" };
+  if (ascii(0, 4) === "RIFF" && ascii(8, 4) === "WEBP") return { name: "WebP image", family: "image", evidence: "file signature" };
+  if (ascii(0, 2) === "BM") return { name: "BMP image", family: "image", evidence: "file signature" };
+  const officeZip = matches([80, 75, 3, 4]);
+  const officeMimeFamilies = {
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "docx",
+    "application/vnd.openxmlformats-officedocument.presentationml.presentation": "pptx",
+    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": "xlsx"
+  };
+  const zipFormats = {
+    docx: "Word document (DOCX)",
+    pptx: "PowerPoint presentation (PPTX)",
+    xlsx: "Excel workbook (XLSX)"
+  };
+  const officeFamily = zipFormats[extension] ? extension : officeMimeFamilies[file.type];
+  if (officeZip && officeFamily) return { name: zipFormats[officeFamily], family: officeFamily, evidence: "ZIP signature and file metadata" };
+  if (officeZip) return { name: "ZIP archive", family: "archive", evidence: "file signature" };
+  if (file.type === "text/csv") return { name: "CSV spreadsheet", family: "csv", evidence: "browser MIME type" };
+  if (file.type === "text/markdown") return { name: "Markdown document", family: "markdown", evidence: "browser MIME type" };
+  if (file.type === "text/html") return { name: "HTML document", family: "html", evidence: "browser MIME type" };
+
+  const formats = {
+    pdf: ["PDF", "pdf"], png: ["PNG image", "image"], jpg: ["JPEG image", "image"], jpeg: ["JPEG image", "image"],
+    gif: ["GIF image", "image"], webp: ["WebP image", "image"], bmp: ["BMP image", "image"], svg: ["SVG image", "image"],
+    json: ["JSON document", "json"], csv: ["CSV spreadsheet", "csv"], txt: ["Plain text", "text"], log: ["Text log", "text"],
+    md: ["Markdown document", "markdown"], markdown: ["Markdown document", "markdown"], html: ["HTML document", "html"], htm: ["HTML document", "html"]
+  };
+  if (formats[extension]) return { name: formats[extension][0], family: formats[extension][1], evidence: "file extension (signature not detected)" };
+  if (file.type.startsWith("image/")) return { name: `${file.type} image`, family: "image", evidence: "browser MIME type" };
+  if (file.type === "application/pdf") return { name: "PDF (unverified)", family: "pdf", evidence: "browser MIME type; signature not detected" };
+
+  const sample = new TextDecoder().decode(header).replace(/^\uFEFF/, "").trimStart();
+  if (/^(<!doctype\s+html|<html\b|<head\b|<body\b|<div\b|<main\b|<article\b|<p\b|<h[1-6]\b)/i.test(sample)) return { name: "HTML document", family: "html", evidence: "content signature" };
+  if (/^[\[{]/.test(sample) && file.size <= 1024 * 1024) {
+    try {
+      JSON.parse(await file.text());
+      return { name: "JSON document", family: "json", evidence: "valid JSON content" };
+    } catch (error) {
+      if (!(error instanceof SyntaxError)) throw error;
+    }
+  }
+  if (file.type.startsWith("text/")) return { name: "Text document", family: "text", evidence: "browser MIME type" };
+  return { name: "Unknown format", family: "unknown", evidence: "no supported signature found" };
 }
-function handleFiles(files) {
+function getSuggestedTools(format) {
+  const ids = {
+    image: ["image-resizer", "image-compressor", "image-inspector", "image-converter", "images-to-pdf"],
+    pdf: ["pdf-viewer", "pdf-info", "pdf-to-images", "pdf-to-text", "pdf-compress"],
+    json: ["json-formatter"],
+    csv: ["csv-preview", "xlsx-to-pdf"],
+    text: ["text-analyzer", "text-to-pdf", "case-converter"],
+    markdown: ["markdown-to-pdf", "text-analyzer", "text-to-pdf"],
+    html: ["html-to-pdf"],
+    docx: ["docx-to-pdf"],
+    pptx: ["pptx-to-pdf"],
+    xlsx: ["xlsx-to-pdf"]
+  };
+  return (ids[format.family] || []).map((id) => tools.find((tool) => tool.id === id)).filter(Boolean);
+}
+let fileDetectionSequence = 0;
+async function handleFiles(files) {
   const file = files && files[0];
   if (!file) return;
-  const suggestion = guessTool(file);
+  const sequence = ++fileDetectionSequence;
   const notice = document.getElementById("fileNotice");
   notice.hidden = false;
-  notice.innerHTML = `<span class="recent-file-icon">▤</span><strong>${escapeHtml(file.name)}</strong><span>${formatBytes(file.size)}</span>${suggestion ? `<button id="openSuggestedTool">Open with ${suggestion.name} ↗</button>` : '<span>Ready to open locally</span>'}`;
-  if (suggestion) document.getElementById("openSuggestedTool").addEventListener("click", () => openTool(suggestion, file));
-  const entry = { name: file.name, size: formatBytes(file.size), tool: suggestion ? suggestion.name : "Local file", icon: file.type.startsWith("image/") ? "▧" : file.name.toLowerCase().endsWith(".json") ? "{ }" : "▤" };
+  notice.textContent = "Checking the file format locally…";
+  let format;
+  try {
+    format = await detectFileFormat(file);
+  } catch (error) {
+    if (sequence !== fileDetectionSequence) return;
+    notice.textContent = `Couldn't inspect ${file.name}: ${error instanceof Error ? error.message : "file format detection failed."}`;
+    showToast("Couldn't detect this file's format.");
+    return;
+  }
+  if (sequence !== fileDetectionSequence) return;
+  const suggestions = getSuggestedTools(format);
+  notice.replaceChildren();
+  const icon = document.createElement("span");
+  icon.className = "recent-file-icon";
+  icon.textContent = format.family === "image" ? "▧" : format.family === "json" ? "{ }" : format.family === "pdf" ? "▤" : "▤";
+  const details = document.createElement("div");
+  details.className = "file-notice-details";
+  const name = document.createElement("strong");
+  name.textContent = file.name;
+  const size = document.createElement("span");
+  size.textContent = formatBytes(file.size);
+  details.append(name, size);
+  const detected = document.createElement("span");
+  detected.className = "file-format-label";
+  detected.textContent = `Detected: ${format.name} · ${format.evidence}`;
+  const suggested = document.createElement("div");
+  suggested.className = "file-suggestions";
+  const suggestedLabel = document.createElement("strong");
+  suggestedLabel.textContent = suggestions.length ? "Suggested tools" : "No matching tools available yet";
+  suggested.append(suggestedLabel);
+  suggestions.forEach((tool, index) => {
+    const button = document.createElement("button");
+    button.className = index === 0 ? "file-suggestion-button primary" : "file-suggestion-button";
+    button.textContent = index === 0 ? `Open ${tool.name} ↗` : tool.name;
+    button.addEventListener("click", () => openTool(tool, file));
+    suggested.append(button);
+  });
+  notice.append(icon, details, detected, suggested);
+  const suggestion = suggestions[0];
+  const entry = { name: file.name, size: formatBytes(file.size), tool: suggestion ? suggestion.name : "No suggested tool", icon: format.family === "image" ? "▧" : format.family === "json" ? "{ }" : "▤" };
   recentFiles = [entry, ...recentFiles.filter((item) => item.name !== file.name)].slice(0, 12);
   setStored("morrow-recent", recentFiles);
   renderRecent();
@@ -297,23 +453,123 @@ function openPdfTool(tool, initialFile) {
   }
 
   const imagesOnly = action === "images";
-  const multiple = action === "merge" || imagesOnly;
-  const accept = imagesOnly ? "image/png,image/jpeg,.png,.jpg,.jpeg" : "application/pdf,.pdf";
-  const selectLabel = imagesOnly ? "Choose PNG or JPEG images" : multiple ? "Choose PDF files" : "Choose a PDF file";
+  const multiple = action === "merge" || action === "front-back" || action === "compare" || imagesOnly;
+  const conversionAccept = {
+    "text-to-pdf": ".txt,text/plain",
+    "markdown-to-pdf": ".md,.markdown,text/markdown",
+    "html-to-pdf": ".html,.htm,text/html",
+    "docx-to-pdf": ".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "pptx-to-pdf": ".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation",
+    "xlsx-to-pdf": ".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv"
+  };
+  const accept = imagesOnly ? "image/png,image/jpeg,.png,.jpg,.jpeg" : conversionAccept[action] || "application/pdf,.pdf";
+  const selectLabel = imagesOnly ? "Choose PNG or JPEG images" : conversionAccept[action] ? "Choose a source file" : action === "front-back" ? "Choose front scan, then back scan" : multiple ? "Choose PDF files" : "Choose a PDF file";
   const actionLabel = {
-    merge: "Merge and download PDF",
-    extract: "Extract pages",
-    rotate: "Rotate and download",
-    watermark: "Add watermark and download",
+    merge: "Preview merged PDF",
+    split: "Split into PDFs",
+    extract: "Preview extracted pages",
+    delete: "Preview with pages removed",
+    reorder: "Preview reordered pages",
+    duplicate: "Preview duplicated pages",
+    rotate: "Preview rotated PDF",
+    reverse: "Preview reversed pages",
+    "odd-even": "Preview selected pages",
+    watermark: "Preview watermark",
+    "page-numbers": "Preview page numbers",
+    date: "Preview dated PDF",
+    "header-footer": "Preview header & footer",
+    crop: "Preview cropped pages",
+    resize: "Preview resized pages",
+    margins: "Preview added margins",
+    nup: "Preview sheet layout",
+    booklet: "Preview booklet",
+    "front-back": "Preview combined scans",
+    organizer: "Preview organized pages",
     info: "Inspect PDF",
-    images: "Create PDF"
+    images: "Preview images PDF",
+    viewer: "Open PDF preview",
+    "to-images": "Render PDF pages",
+    "to-jpg": "Convert pages to JPG",
+    "to-png": "Convert pages to PNG",
+    "to-webp": "Convert pages to WebP",
+    "to-text": "Extract text",
+    "word-counter": "Count PDF words",
+    "to-html": "Export HTML",
+    "page-counter": "Count pages",
+    "page-dimensions": "Inspect page sizes",
+    metadata: "Save PDF metadata",
+    "remove-metadata": "Remove metadata",
+    flatten: "Flatten form fields",
+    "size-analyzer": "Analyze PDF size",
+    structure: "Inspect PDF structure",
+    version: "Check PDF version",
+    fonts: "Inspect fonts",
+    screenshot: "Capture page",
+    annotate: "Preview annotation",
+    sign: "Preview signed PDF",
+    redact: "Preview secure redaction",
+    compare: "Compare documents",
+    bates: "Preview Bates numbers",
+    attachments: "Extract attachments",
+    "color-space": "Inspect color spaces",
+    compress: "Compress PDF",
+    editor: "Open quick editor",
+    studio: "Open PDF workspace",
+    "extract-images": "Extract image objects",
+    "text-to-pdf": "Create PDF",
+    "markdown-to-pdf": "Create PDF",
+    "docx-to-pdf": "Convert Word document",
+    "pptx-to-pdf": "Convert presentation",
+    "xlsx-to-pdf": "Convert spreadsheet",
+    "html-to-pdf": "Convert HTML",
+    presentation: "Start presentation"
   }[action];
-  const controls = action === "extract"
-    ? `<div class="field-group"><label class="field-label" for="pdfPageRange">Pages to extract</label><input class="field" id="pdfPageRange" value="1" placeholder="Example: 1-3, 5"></div>`
-    : action === "rotate"
+  const rangeControl = (label, value) => `<div class="field-group"><label class="field-label" for="pdfPageRange">${label}</label><input class="field" id="pdfPageRange" value="${value}" placeholder="Example: 1-3, 5"></div>`;
+  const marginControls = (prefix, defaults) => `<div class="field-row">${["Top", "Right", "Bottom", "Left"].map((label, index) => `<div class="field-group"><label class="field-label" for="${prefix}${label}">${label} margin (pt)</label><input class="field" type="number" min="0" step="1" id="${prefix}${label}" value="${defaults[index]}"></div>`).join("")}</div>`;
+  const controls = action === "split"
+    ? `<div class="field-group"><label class="field-label" for="pdfSplitSize">Pages in each file</label><input class="field" type="number" id="pdfSplitSize" min="1" max="500" step="1" value="1"></div><p class="tool-intro">Each part will be available as its own PDF download.</p>`
+    : action === "extract" || action === "delete" || action === "duplicate"
+      ? rangeControl(action === "extract" ? "Pages to extract" : action === "delete" ? "Pages to remove" : "Pages to duplicate", action === "extract" ? "1" : "1")
+      : action === "reorder" || action === "organizer"
+        ? `<div class="field-group"><label class="field-label" for="pdfPageOrder">New page order</label><input class="field" id="pdfPageOrder" placeholder="For example: 3, 1, 2"><small>Enter every page number once.</small></div>`
+        : action === "rotate"
       ? `<div class="field-row"><div class="field-group"><label class="field-label" for="pdfPageRange">Pages to rotate</label><input class="field" id="pdfPageRange" value="all" placeholder="all or 1-3, 5"></div><div class="field-group"><label class="field-label" for="pdfRotation">Rotation</label><select class="field-select" id="pdfRotation"><option value="90">90° clockwise</option><option value="180">180°</option><option value="270">90° counter-clockwise</option></select></div></div>`
+      : action === "odd-even"
+        ? `<div class="field-group"><label class="field-label" for="pdfOddEven">Pages to keep</label><select class="field-select" id="pdfOddEven"><option value="odd">Odd-numbered pages</option><option value="even">Even-numbered pages</option></select></div>`
       : action === "watermark"
-        ? `<div class="field-group"><label class="field-label" for="pdfWatermarkText">Watermark text</label><input class="field" id="pdfWatermarkText" maxlength="80" placeholder="Confidential"></div><div class="field-group"><label class="field-label" for="pdfWatermarkOpacity">Opacity <span id="pdfOpacityValue">18%</span></label><input id="pdfWatermarkOpacity" type="range" min="5" max="60" value="18" style="width:100%;accent-color:#7868d7"></div>`
+        ? `<div class="field-group"><label class="field-label" for="pdfWatermarkText">Watermark text</label><input class="field" id="pdfWatermarkText" maxlength="80" placeholder="Confidential"></div><div class="field-group"><label class="field-label" for="pdfPageRange">Pages to watermark</label><input class="field" id="pdfPageRange" value="all" placeholder="all or 1-3, 5"></div><div class="field-group"><label class="field-label" for="pdfWatermarkMode">Layout</label><select class="field-select" id="pdfWatermarkMode"><option value="single">Single watermark</option><option value="pattern">Tiled pattern</option></select></div><div class="field-group"><label class="field-label" for="pdfWatermarkSize">Text size <span id="pdfWatermarkSizeValue">36 pt</span></label><input id="pdfWatermarkSize" type="range" min="12" max="96" value="36" style="width:100%;accent-color:#7868d7"></div><div class="field-group"><label class="field-label" for="pdfWatermarkOpacity">Opacity <span id="pdfOpacityValue">18%</span></label><input id="pdfWatermarkOpacity" type="range" min="5" max="60" value="18" style="width:100%;accent-color:#7868d7"></div>`
+        : action === "page-numbers"
+          ? `<div class="field-row"><div class="field-group"><label class="field-label" for="pdfNumberStart">Start numbering at</label><input class="field" type="number" id="pdfNumberStart" min="1" max="99999" value="1"></div><div class="field-group"><label class="field-label" for="pdfNumberPosition">Position</label><select class="field-select" id="pdfNumberPosition"><option value="bottom-center">Bottom center</option><option value="bottom-right">Bottom right</option><option value="top-center">Top center</option></select></div></div><div class="field-group"><label class="field-label" for="pdfNumberSize">Text size (pt)</label><input class="field" type="number" id="pdfNumberSize" min="6" max="72" value="12"></div>`
+          : action === "date"
+            ? `<div class="field-row"><div class="field-group"><label class="field-label" for="pdfDate">Date</label><input class="field" type="date" id="pdfDate" value="${new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10)}"></div><div class="field-group"><label class="field-label" for="pdfDatePosition">Position</label><select class="field-select" id="pdfDatePosition"><option value="bottom-right">Bottom right</option><option value="bottom-center">Bottom center</option><option value="top-right">Top right</option></select></div></div>`
+            : action === "header-footer"
+              ? `<div class="field-group"><label class="field-label" for="pdfHeaderText">Header text</label><input class="field" id="pdfHeaderText" maxlength="120" placeholder="Optional header"></div><div class="field-group"><label class="field-label" for="pdfFooterText">Footer text</label><input class="field" id="pdfFooterText" maxlength="120" placeholder="Optional footer"></div><small>Use {page} or {pages} to insert page numbers.</small>`
+              : action === "crop"
+                ? marginControls("pdfCrop", [0, 0, 0, 0])
+                : action === "resize"
+                  ? `<div class="field-row"><div class="field-group"><label class="field-label" for="pdfResizeWidth">Page width (pt)</label><input class="field" type="number" id="pdfResizeWidth" min="1" max="14400" value="612"></div><div class="field-group"><label class="field-label" for="pdfResizeHeight">Page height (pt)</label><input class="field" type="number" id="pdfResizeHeight" min="1" max="14400" value="792"></div></div><small>Content is scaled to fit the new page size.</small>`
+                  : action === "margins"
+                    ? marginControls("pdfMargin", [36, 36, 36, 36])
+                    : action === "nup"
+                      ? `<div class="field-group"><label class="field-label" for="pdfNupCount">Pages per sheet</label><select class="field-select" id="pdfNupCount"><option value="2">2 pages</option><option value="4">4 pages</option><option value="6">6 pages</option><option value="9">9 pages</option><option value="16">16 pages</option></select></div>`
+                      : action === "front-back"
+                        ? `<div class="field-group"><label class="check-row"><input type="checkbox" id="pdfReverseBacks" checked> Reverse the back scan order</label><small>Turn this off if the back scan is already in reading order.</small></div>`
+        : action === "annotate" || action === "editor" || action === "studio"
+          ? `<div class="field-group"><label class="field-label" for="pdfAnnotationMode">Annotation type</label><select class="field-select" id="pdfAnnotationMode"><option value="text">Text note</option><option value="highlight">Highlight box</option></select></div><div class="field-group"><label class="field-label" for="pdfAnnotationText">Note text (for text notes)</label><input class="field" id="pdfAnnotationText" maxlength="160" placeholder="Add a note"></div><div class="field-row"><div class="field-group"><label class="field-label" for="pdfAnnotationPage">Page</label><input class="field" type="number" id="pdfAnnotationPage" min="1" value="1"></div><div class="field-group"><label class="field-label" for="pdfAnnotationSize">Text size (pt)</label><input class="field" type="number" id="pdfAnnotationSize" min="6" max="72" value="12"></div></div><div class="field-row"><div class="field-group"><label class="field-label" for="pdfAnnotationX">Left (pt)</label><input class="field" type="number" id="pdfAnnotationX" min="0" value="36"></div><div class="field-group"><label class="field-label" for="pdfAnnotationY">Bottom (pt)</label><input class="field" type="number" id="pdfAnnotationY" min="0" value="36"></div></div><div class="field-row"><div class="field-group"><label class="field-label" for="pdfAnnotationWidth">Highlight width (pt)</label><input class="field" type="number" id="pdfAnnotationWidth" min="1" value="120"></div><div class="field-group"><label class="field-label" for="pdfAnnotationHeight">Highlight height (pt)</label><input class="field" type="number" id="pdfAnnotationHeight" min="1" value="24"></div></div>`
+          : action === "sign"
+            ? `<div class="field-group"><label class="field-label" for="pdfSignatureText">Typed signature</label><input class="field" id="pdfSignatureText" maxlength="100" placeholder="Your name"></div><div class="field-row"><div class="field-group"><label class="field-label" for="pdfSignaturePage">Page</label><input class="field" type="number" id="pdfSignaturePage" min="1" value="1"></div><div class="field-group"><label class="field-label" for="pdfSignatureSize">Text size (pt)</label><input class="field" type="number" id="pdfSignatureSize" min="8" max="72" value="24"></div></div><div class="field-row"><div class="field-group"><label class="field-label" for="pdfSignatureX">Left (pt)</label><input class="field" type="number" id="pdfSignatureX" min="0" value="36"></div><div class="field-group"><label class="field-label" for="pdfSignatureY">Bottom (pt)</label><input class="field" type="number" id="pdfSignatureY" min="0" value="36"></div></div>`
+            : action === "redact"
+              ? `<div class="field-group"><label class="field-label" for="pdfRedactPage">Page to redact</label><input class="field" type="number" id="pdfRedactPage" min="1" value="1"></div><div class="field-row"><div class="field-group"><label class="field-label" for="pdfRedactX">Left (pt)</label><input class="field" type="number" id="pdfRedactX" min="0" value="36"></div><div class="field-group"><label class="field-label" for="pdfRedactY">Bottom (pt)</label><input class="field" type="number" id="pdfRedactY" min="0" value="36"></div></div><div class="field-row"><div class="field-group"><label class="field-label" for="pdfRedactWidth">Width (pt)</label><input class="field" type="number" id="pdfRedactWidth" min="1" value="144"></div><div class="field-group"><label class="field-label" for="pdfRedactHeight">Height (pt)</label><input class="field" type="number" id="pdfRedactHeight" min="1" value="36"></div></div><div class="field-group"><label class="field-label" for="pdfRenderDpi">Output resolution</label><select class="field-select" id="pdfRenderDpi"><option value="96">96 DPI</option><option value="150" selected>150 DPI</option><option value="200">200 DPI</option></select></div><small>For secure removal, every page is rasterized; text, links, forms and metadata are not preserved.</small>`
+              : action === "bates"
+                ? `<div class="field-row"><div class="field-group"><label class="field-label" for="pdfBatesPrefix">Prefix</label><input class="field" id="pdfBatesPrefix" maxlength="24" value="DOC-"></div><div class="field-group"><label class="field-label" for="pdfBatesStart">Starting number</label><input class="field" type="number" id="pdfBatesStart" min="1" value="1"></div></div><div class="field-row"><div class="field-group"><label class="field-label" for="pdfBatesDigits">Number digits</label><input class="field" type="number" id="pdfBatesDigits" min="1" max="12" value="6"></div><div class="field-group"><label class="field-label" for="pdfBatesPosition">Position</label><select class="field-select" id="pdfBatesPosition"><option value="bottom-right">Bottom right</option><option value="bottom-center">Bottom center</option><option value="top-right">Top right</option></select></div></div>`
+                : action === "compress"
+                  ? `<div class="field-group"><label class="field-label" for="pdfRenderDpi">Output resolution</label><select class="field-select" id="pdfRenderDpi"><option value="72">72 DPI</option><option value="96" selected>96 DPI</option><option value="150">150 DPI</option></select></div><div class="field-group"><label class="field-label" for="pdfCompressQuality">JPEG quality <span id="pdfCompressQualityValue">55%</span></label><input id="pdfCompressQuality" type="range" min="25" max="90" value="55" style="width:100%;accent-color:#7868d7"></div><small>Compression rasterizes pages and removes selectable text, forms, links and metadata.</small>`
+        : ["to-images", "to-jpg", "to-png", "to-webp"].includes(action)
+          ? `<div class="field-group"><label class="field-label" for="pdfPageRange">Pages to render</label><input class="field" id="pdfPageRange" value="all" placeholder="all or 1-3, 5"></div><div class="field-group"><label class="field-label" for="pdfRenderDpi">Resolution (DPI)</label><select class="field-select" id="pdfRenderDpi"><option value="96">96 DPI</option><option value="150" selected>150 DPI</option><option value="200">200 DPI</option><option value="300">300 DPI</option></select></div><small>Renders at most 50 pages per export.</small>`
+          : action === "screenshot"
+            ? `<div class="field-row"><div class="field-group"><label class="field-label" for="pdfScreenshotPage">Page number</label><input class="field" type="number" id="pdfScreenshotPage" min="1" value="1"></div><div class="field-group"><label class="field-label" for="pdfRenderDpi">Resolution (DPI)</label><select class="field-select" id="pdfRenderDpi"><option value="96">96 DPI</option><option value="150" selected>150 DPI</option><option value="200">200 DPI</option><option value="300">300 DPI</option></select></div></div>`
+            : action === "metadata"
+              ? `<div class="field-group"><label class="field-label" for="pdfMetaTitle">Title</label><input class="field" id="pdfMetaTitle" maxlength="240" placeholder="Document title"></div><div class="field-group"><label class="field-label" for="pdfMetaAuthor">Author</label><input class="field" id="pdfMetaAuthor" maxlength="120" placeholder="Author"></div><div class="field-group"><label class="field-label" for="pdfMetaSubject">Subject</label><input class="field" id="pdfMetaSubject" maxlength="240" placeholder="Subject"></div><div class="field-group"><label class="field-label" for="pdfMetaKeywords">Keywords</label><input class="field" id="pdfMetaKeywords" maxlength="240" placeholder="Comma-separated keywords"></div><small>Blank fields leave existing values unchanged.</small>`
         : "";
   dialogBody.innerHTML = `<p class="tool-intro">${escapeHtml(tool.description)} Files are processed locally in your browser.</p>
     <label class="drop-small" for="pdfFileInput"><span>↥</span>${selectLabel}<input id="pdfFileInput" type="file" accept="${accept}" ${multiple ? "multiple" : ""} hidden></label>
@@ -345,11 +601,13 @@ function openPdfTool(tool, initialFile) {
       URL.revokeObjectURL(pdfPreviewUrl);
       pdfPreviewUrl = null;
     }
+    pdfOutputUrls.forEach((url) => URL.revokeObjectURL(url));
+    pdfOutputUrls = [];
     preview.hidden = true;
     preview.replaceChildren();
   };
   const loadDocument = async (pdfFile) => window.PDFLib.PDFDocument.load(await pdfFile.arrayBuffer());
-  const showPdfPreview = (bytes, filename) => {
+  const showPdfPreview = (bytes, filename, artifacts) => {
     clearPreview();
     pdfPreviewUrl = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
     preview.hidden = false;
@@ -372,12 +630,153 @@ function openPdfTool(tool, initialFile) {
     const actions = document.createElement("div");
     actions.className = "tool-actions";
     actions.append(download);
-    preview.append(heading, frame, actions);
+    preview.append(heading, frame);
+    if (!artifacts || artifacts.length <= 1) preview.append(actions);
+    if (artifacts && artifacts.length > 1) {
+      const downloads = document.createElement("div");
+      downloads.className = "tool-actions";
+      artifacts.forEach((artifact) => {
+        const url = URL.createObjectURL(new Blob([artifact.bytes], { type: "application/pdf" }));
+        pdfOutputUrls.push(url);
+        const link = document.createElement("a");
+        link.className = "action-button";
+        link.href = url;
+        link.download = artifact.filename;
+        link.textContent = `Download ${artifact.filename}`;
+        downloads.append(link);
+      });
+      preview.append(downloads);
+    }
     setStatus("Preview ready. Review the PDF, then download it if it looks right.");
+  };
+  const showDownloads = (artifacts, previewType) => {
+    clearPreview();
+    preview.hidden = false;
+    const heading = document.createElement("strong");
+    heading.className = "pdf-preview-title";
+    heading.textContent = artifacts.length === 1 ? `Ready: ${artifacts[0].filename}` : `Ready: ${artifacts.length} files`;
+    preview.append(heading);
+    if (previewType === "image" && artifacts.length) {
+      const imageUrl = URL.createObjectURL(new Blob([artifacts[0].bytes], { type: artifacts[0].type }));
+      pdfOutputUrls.push(imageUrl);
+      const image = document.createElement("img");
+      image.className = "pdf-preview-image";
+      image.src = imageUrl;
+      image.alt = `Preview of ${artifacts[0].filename}`;
+      preview.append(image);
+    } else if (previewType === "text" && artifacts.length) {
+      const output = document.createElement("pre");
+      output.className = "pdf-text-preview";
+      output.textContent = artifacts[0].previewText || "";
+      preview.append(output);
+    }
+    const downloads = document.createElement("div");
+    downloads.className = "tool-actions";
+    artifacts.forEach((artifact) => {
+      const url = URL.createObjectURL(new Blob([artifact.bytes], { type: artifact.type }));
+      pdfOutputUrls.push(url);
+      const link = document.createElement("a");
+      link.className = "action-button primary";
+      link.href = url;
+      link.download = artifact.filename;
+      link.textContent = `Download ${artifact.filename}`;
+      downloads.append(link);
+    });
+    preview.append(downloads);
+    setStatus(artifacts.length === 1 ? "File ready to download." : `${artifacts.length} files ready to download.`);
+  };
+  const loadPdfJsDocument = async (pdfFile) => {
+    if (!window.pdfjsLib) throw new Error("The PDF rendering library could not load. Check your connection and reload the page.");
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
+    return window.pdfjsLib.getDocument({ data: new Uint8Array(await pdfFile.arrayBuffer()) }).promise;
+  };
+  const extractPdfText = async (pdfFile, selectedPages) => {
+    const documentProxy = await loadPdfJsDocument(pdfFile);
+    const indices = selectedPages || Array.from({ length: documentProxy.numPages }, (_, index) => index);
+    const pages = [];
+    for (const index of indices) {
+      const page = await documentProxy.getPage(index + 1);
+      const content = await page.getTextContent();
+      pages.push(content.items.map((item) => item.str).join(" "));
+    }
+    return pages;
+  };
+  const rasterizePdf = async (pdfFile, dpi, format, quality, redaction) => {
+    const source = await loadPdfJsDocument(pdfFile);
+    if (source.numPages > 50) throw new Error("This operation supports up to 50 pages at a time.");
+    const output = await window.PDFLib.PDFDocument.create();
+    const scale = dpi / 72;
+    for (let index = 0; index < source.numPages; index++) {
+      const page = await source.getPage(index + 1);
+      const viewport = page.getViewport({ scale });
+      if (viewport.width * viewport.height > 20000000) throw new Error(`Page ${index + 1} is too large at ${dpi} DPI. Choose a lower resolution.`);
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.ceil(viewport.width);
+      canvas.height = Math.ceil(viewport.height);
+      const context = canvas.getContext("2d");
+      context.fillStyle = "#fff";
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: context, viewport }).promise;
+      if (redaction && redaction.pageIndex === index) {
+        const [x0, y0, x1, y1] = page.view;
+        const rect = viewport.convertToViewportRectangle([x0 + redaction.x, y0 + redaction.y, x0 + redaction.x + redaction.width, y0 + redaction.y + redaction.height]);
+        const left = Math.min(rect[0], rect[2]), top = Math.min(rect[1], rect[3]);
+        context.fillStyle = "#000";
+        context.fillRect(left, top, Math.abs(rect[2] - rect[0]), Math.abs(rect[3] - rect[1]));
+      }
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, format, format === "image/jpeg" ? quality : undefined));
+      if (!blob || blob.type !== format) throw new Error(`This browser couldn't create ${format}.`);
+      const image = format === "image/jpeg"
+        ? await output.embedJpg(await blob.arrayBuffer())
+        : await output.embedPng(await blob.arrayBuffer());
+      const outputPage = output.addPage([viewport.width / scale, viewport.height / scale]);
+      outputPage.drawImage(image, { x: 0, y: 0, width: viewport.width / scale, height: viewport.height / scale });
+      canvas.width = 0;
+      canvas.height = 0;
+    }
+    return output.save();
+  };
+  const createPdfFromText = async (sourceText) => {
+    const output = await window.PDFLib.PDFDocument.create();
+    const font = await output.embedFont(window.PDFLib.StandardFonts.Helvetica);
+    const fontSize = 11, lineHeight = 16, pageWidth = 612, pageHeight = 792, margin = 48;
+    const lines = [];
+    for (const rawLine of String(sourceText).replace(/\r\n?/g, "\n").split("\n")) {
+      if (!rawLine) { lines.push(""); continue; }
+      let current = "";
+      for (const word of rawLine.split(/\s+/)) {
+        const candidate = current ? `${current} ${word}` : word;
+        if (font.widthOfTextAtSize(candidate, fontSize) <= pageWidth - margin * 2) {
+          current = candidate;
+        } else {
+          if (current) lines.push(current);
+          current = "";
+          for (const character of word) {
+            const next = current + character;
+            if (font.widthOfTextAtSize(next, fontSize) > pageWidth - margin * 2 && current) {
+              lines.push(current);
+              current = character;
+            } else current = next;
+          }
+        }
+      }
+      lines.push(current);
+    }
+    const linesPerPage = Math.floor((pageHeight - margin * 2) / lineHeight);
+    const chunks = [];
+    for (let start = 0; start < Math.max(lines.length, 1); start += linesPerPage) chunks.push(lines.slice(start, start + linesPerPage));
+    for (const chunk of chunks) {
+      const page = output.addPage([pageWidth, pageHeight]);
+      chunk.forEach((line, index) => {
+        if (line) page.drawText(line, { x: margin, y: pageHeight - margin - fontSize - index * lineHeight, size: fontSize, font });
+      });
+    }
+    return { bytes: await output.save(), pages: chunks.length };
   };
   const run = async () => {
     clearPreview();
     result.textContent = "";
+    result.classList.remove("error");
     if (!files.length) { setError("Choose a file to continue."); return; }
     if (files.length > 20) { setError("Choose 20 files or fewer at a time."); return; }
     if (files.some((item) => item.size > 100 * 1024 * 1024)) { setError("Each file must be 100 MB or smaller."); return; }
@@ -386,11 +785,14 @@ function openPdfTool(tool, initialFile) {
       if (action === "images") {
         const pdfDocument = await window.PDFLib.PDFDocument.create();
         for (const imageFile of files) {
-          if (imageFile.type !== "image/png" && imageFile.type !== "image/jpeg") {
+          const imageFormat = await detectFileFormat(imageFile);
+          const isPng = imageFormat.name === "PNG image" || imageFile.type === "image/png";
+          const isJpeg = imageFormat.name === "JPEG image" || imageFile.type === "image/jpeg";
+          if (!isPng && !isJpeg) {
             throw new Error(`${imageFile.name} is not a PNG or JPEG image.`);
           }
           const bytes = await imageFile.arrayBuffer();
-          const image = imageFile.type === "image/png"
+          const image = isPng
             ? await pdfDocument.embedPng(bytes)
             : await pdfDocument.embedJpg(bytes);
           const page = pdfDocument.addPage([image.width, image.height]);
@@ -401,8 +803,65 @@ function openPdfTool(tool, initialFile) {
         return;
       }
 
-      if (files.some((item) => item.type && item.type !== "application/pdf" && !item.name.toLowerCase().endsWith(".pdf"))) {
-        throw new Error("Choose PDF files only.");
+      const conversionActions = ["text-to-pdf", "markdown-to-pdf", "html-to-pdf", "docx-to-pdf", "pptx-to-pdf", "xlsx-to-pdf"];
+      if (conversionActions.includes(action)) {
+        if (files.length !== 1) { setError("Choose exactly one source file."); return; }
+        const sourceFile = files[0];
+        let sourceText = "";
+        let limitation = "";
+        if (action === "text-to-pdf") {
+          sourceText = await sourceFile.text();
+        } else if (action === "markdown-to-pdf") {
+          sourceText = (await sourceFile.text())
+            .replace(/```[\s\S]*?```/g, (block) => block.replace(/^```[^\n]*\n?/, "").replace(/```$/, ""))
+            .replace(/!\[([^\]]*)\]\([^)]+\)/g, "$1")
+            .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+            .replace(/^#{1,6}\s+/gm, "")
+            .replace(/^\s*[-*+]\s+/gm, "• ")
+            .replace(/^\s*\d+\.\s+/gm, "• ")
+            .replace(/[*_~`]/g, "");
+          limitation = "Markdown styling and images are simplified to plain text.";
+        } else if (action === "html-to-pdf") {
+          const parsed = new DOMParser().parseFromString(await sourceFile.text(), "text/html");
+          parsed.querySelectorAll("script,style,iframe,object,embed,form,svg").forEach((node) => node.remove());
+          sourceText = parsed.body.innerText || parsed.body.textContent || "";
+          limitation = "HTML is sanitized and converted to text; CSS, images and page layout are not preserved.";
+        } else if (action === "docx-to-pdf") {
+          if (!window.mammoth) throw new Error("The DOCX converter could not load. Check your connection and reload the page.");
+          sourceText = (await window.mammoth.extractRawText({ arrayBuffer: await sourceFile.arrayBuffer() })).value;
+          limitation = "DOCX text is preserved; layout, images, tables and embedded objects may be simplified or omitted.";
+        } else if (action === "pptx-to-pdf") {
+          if (!window.JSZip) throw new Error("The PPTX reader could not load. Check your connection and reload the page.");
+          const archive = await window.JSZip.loadAsync(await sourceFile.arrayBuffer());
+          const slideFiles = Object.values(archive.files).filter((entry) => !entry.dir && /^ppt\/slides\/slide\d+\.xml$/.test(entry.name));
+          slideFiles.sort((a, b) => Number(a.name.match(/slide(\d+)/)[1]) - Number(b.name.match(/slide(\d+)/)[1]));
+          if (!slideFiles.length) throw new Error("No slides were found in this PowerPoint file.");
+          const slides = [];
+          for (const slideFile of slideFiles) {
+            const xml = new DOMParser().parseFromString(await slideFile.async("text"), "application/xml");
+            const paragraphs = [...xml.getElementsByTagNameNS("*", "p")].map((paragraph) =>
+              [...paragraph.getElementsByTagNameNS("*", "t")].map((node) => node.textContent || "").join("")
+            ).filter(Boolean);
+            slides.push(paragraphs.join("\n"));
+          }
+          sourceText = slides.map((slide, index) => `Slide ${index + 1}\n${slide}`).join("\n\n");
+          limitation = "Slide text is converted; graphics, transitions, speaker notes and original layout are not preserved.";
+        } else {
+          if (!window.XLSX) throw new Error("The spreadsheet reader could not load. Check your connection and reload the page.");
+          const workbook = window.XLSX.read(await sourceFile.arrayBuffer(), { type: "array" });
+          sourceText = workbook.SheetNames.map((name) => `Sheet: ${name}\n${window.XLSX.utils.sheet_to_csv(workbook.Sheets[name])}`).join("\n\n");
+          limitation = "Cell values are converted to plain text; formulas, formatting and charts are not preserved.";
+        }
+        const generated = await createPdfFromText(sourceText);
+        const outputName = sourceFile.name.replace(/\.[^.]+$/, "") || "converted";
+        showPdfPreview(generated.bytes, `${outputName}.pdf`);
+        result.textContent = `Created a ${generated.pages}-page PDF. ${limitation}`.trim();
+        return;
+      }
+
+      for (const item of files) {
+        const format = await detectFileFormat(item);
+        if (format.family !== "pdf") throw new Error("Choose PDF files only.");
       }
       if (action === "merge") {
         if (files.length < 2) { setError("Choose at least two PDF files to merge."); return; }
@@ -416,8 +875,135 @@ function openPdfTool(tool, initialFile) {
         result.textContent = `Merged ${files.length} PDF files. Preview it below before downloading.`;
         return;
       }
-
+      if (action === "front-back") {
+        if (files.length !== 2) { setError("Choose exactly two PDFs: the front scan first, then the back scan."); return; }
+        const fronts = await loadDocument(files[0]);
+        const backs = await loadDocument(files[1]);
+        if (!fronts.getPageCount() || !backs.getPageCount()) { setError("Both scans need at least one page."); return; }
+        const frontIndices = Array.from({ length: fronts.getPageCount() }, (_, index) => index);
+        const backIndices = Array.from({ length: backs.getPageCount() }, (_, index) => index);
+        if (document.getElementById("pdfReverseBacks").checked) backIndices.reverse();
+        const combined = await window.PDFLib.PDFDocument.create();
+        for (let index = 0; index < Math.max(frontIndices.length, backIndices.length); index++) {
+          if (frontIndices[index] !== undefined) combined.addPage((await combined.copyPages(fronts, [frontIndices[index]]))[0]);
+          if (backIndices[index] !== undefined) combined.addPage((await combined.copyPages(backs, [backIndices[index]]))[0]);
+        }
+        showPdfPreview(await combined.save(), "front-and-back.pdf");
+        result.textContent = `Combined ${frontIndices.length} front page(s) and ${backIndices.length} back page(s) in reading order.`;
+        return;
+      }
+      if (action === "compare") {
+        if (files.length !== 2) { setError("Choose exactly two PDFs to compare."); return; }
+        const [leftDocument, rightDocument] = await Promise.all(files.map(loadPdfJsDocument));
+        const pageTotal = Math.max(leftDocument.numPages, rightDocument.numPages);
+        if (pageTotal > 50) { setError("Compare PDFs with 50 pages or fewer at a time."); return; }
+        const rows = [];
+        for (let index = 1; index <= pageTotal; index++) {
+          const renderComparable = async (pdf, pageNumber) => {
+            if (pageNumber > pdf.numPages) return null;
+            const page = await pdf.getPage(pageNumber);
+            const original = page.getViewport({ scale: 1 });
+            const scale = Math.min(300 / original.width, 360 / original.height);
+            const viewport = page.getViewport({ scale });
+            const canvas = document.createElement("canvas");
+            canvas.width = 300;
+            canvas.height = 360;
+            const context = canvas.getContext("2d", { willReadFrequently: true });
+            context.fillStyle = "#fff";
+            context.fillRect(0, 0, canvas.width, canvas.height);
+            await page.render({
+              canvasContext: context,
+              viewport,
+              transform: [1, 0, 0, 1, (canvas.width - viewport.width) / 2, (canvas.height - viewport.height) / 2]
+            }).promise;
+            return context.getImageData(0, 0, canvas.width, canvas.height).data;
+          };
+          const [left, right] = await Promise.all([
+            renderComparable(leftDocument, index),
+            renderComparable(rightDocument, index)
+          ]);
+          if (!left || !right) {
+            rows.push([index, "100%", !left ? "Missing from first PDF" : "Missing from second PDF"]);
+            continue;
+          }
+          let changed = 0;
+          const pixelCount = left.length / 4;
+          for (let offset = 0; offset < left.length; offset += 4) {
+            if (Math.max(Math.abs(left[offset] - right[offset]), Math.abs(left[offset + 1] - right[offset + 1]), Math.abs(left[offset + 2] - right[offset + 2])) > 32) changed++;
+          }
+          rows.push([index, `${(changed / pixelCount * 100).toFixed(2)}%`, "Rendered pixel difference"]);
+        }
+        result.innerHTML = `<div><strong>${pageTotal} page position(s) compared at low resolution</strong></div><table class="pdf-data-table"><thead><tr><th>Page</th><th>Difference</th><th>Details</th></tr></thead><tbody>${rows.map((row) => `<tr>${row.map((cell) => `<td>${escapeHtml(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table><small>Scores are visual estimates; selectable text and document metadata are not compared.</small>`;
+        return;
+      }
       const pdfDocument = await loadDocument(files[0]);
+      const pageCount = pdfDocument.getPageCount();
+      if (!pageCount) { setError("This PDF has no pages to process."); return; }
+      if (action === "viewer") {
+        showPdfPreview(await files[0].arrayBuffer(), files[0].name);
+        result.textContent = "Opened the PDF in the preview. Use your browser viewer controls to read it.";
+        return;
+      }
+      if (action === "presentation") {
+        const documentProxy = await loadPdfJsDocument(files[0]);
+        clearPreview();
+        preview.hidden = false;
+        const shell = document.createElement("div");
+        shell.className = "pdf-presentation";
+        const canvas = document.createElement("canvas");
+        canvas.className = "pdf-slide-canvas";
+        canvas.tabIndex = 0;
+        const controls = document.createElement("div");
+        controls.className = "tool-actions";
+        const previous = document.createElement("button");
+        previous.className = "action-button";
+        previous.textContent = "Previous";
+        const counter = document.createElement("span");
+        counter.className = "pdf-slide-count";
+        const next = document.createElement("button");
+        next.className = "action-button";
+        next.textContent = "Next";
+        const fullscreen = document.createElement("button");
+        fullscreen.className = "action-button primary";
+        fullscreen.textContent = "Full screen";
+        const downloadUrl = URL.createObjectURL(new Blob([await files[0].arrayBuffer()], { type: "application/pdf" }));
+        pdfOutputUrls.push(downloadUrl);
+        const download = document.createElement("a");
+        download.className = "action-button";
+        download.href = downloadUrl;
+        download.download = files[0].name;
+        download.textContent = "Download original";
+        controls.append(previous, counter, next, fullscreen, download);
+        shell.append(canvas, controls);
+        preview.append(shell);
+        let currentPage = 1;
+        const drawSlide = async () => {
+          const page = await documentProxy.getPage(currentPage);
+          const initial = page.getViewport({ scale: 1 });
+          const scale = Math.min(1.5, 1000 / initial.width, 700 / initial.height);
+          const viewport = page.getViewport({ scale });
+          canvas.width = Math.ceil(viewport.width);
+          canvas.height = Math.ceil(viewport.height);
+          await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
+          counter.textContent = `${currentPage} / ${documentProxy.numPages}`;
+          previous.disabled = currentPage <= 1;
+          next.disabled = currentPage >= documentProxy.numPages;
+        };
+        previous.addEventListener("click", () => { if (currentPage > 1) { currentPage--; drawSlide().catch((error) => setError(`Couldn't render page: ${error instanceof Error ? error.message : "Unexpected PDF rendering error."}`)); } });
+        next.addEventListener("click", () => { if (currentPage < documentProxy.numPages) { currentPage++; drawSlide().catch((error) => setError(`Couldn't render page: ${error instanceof Error ? error.message : "Unexpected PDF rendering error."}`)); } });
+        canvas.addEventListener("keydown", (event) => {
+          if (event.key === "ArrowRight" || event.key === "PageDown" || event.key === " ") next.click();
+          else if (event.key === "ArrowLeft" || event.key === "PageUp") previous.click();
+        });
+        fullscreen.addEventListener("click", async () => {
+          try { await shell.requestFullscreen(); }
+          catch (error) { setError(`Couldn't enter full screen: ${error instanceof Error ? error.message : "Permission was denied."}`); }
+        });
+        await drawSlide();
+        canvas.focus();
+        result.textContent = `Presentation ready: ${documentProxy.numPages} page(s). Use the arrow keys or controls to navigate.`;
+        return;
+      }
       if (action === "info") {
         const pages = pdfDocument.getPages();
         const firstPageSize = pages[0] ? pages[0].getSize() : null;
@@ -431,19 +1017,352 @@ function openPdfTool(tool, initialFile) {
         result.innerHTML = metadata.map(([label, value]) => `<div><strong>${label}:</strong> ${escapeHtml(value)}</div>`).join("");
         return;
       }
-
-      let pageIndices = null;
-      if (action === "extract" || action === "rotate") {
-        pageIndices = parsePdfPageRange(document.getElementById("pdfPageRange").value, pdfDocument.getPageCount());
-        if (!pageIndices) { setError(`Enter valid page numbers from 1 to ${pdfDocument.getPageCount()}, such as 1-3, 5.`); return; }
+      if (action === "page-counter" || action === "page-dimensions") {
+        const pages = pdfDocument.getPages();
+        const rows = pages.map((page, index) => {
+          const size = page.getSize();
+          const rotation = ((page.getRotation().angle % 360) + 360) % 360;
+          const width = rotation === 90 || rotation === 270 ? size.height : size.width;
+          const height = rotation === 90 || rotation === 270 ? size.width : size.height;
+          const orientation = Math.abs(width - height) < 1 ? "Square" : width > height ? "Landscape" : "Portrait";
+          return [index + 1, `${Math.round(width)} × ${Math.round(height)} pt`, orientation, `${rotation}°`];
+        });
+        const paperName = (width, height) => {
+          const known = [["A4", 595, 842], ["Letter", 612, 792], ["Legal", 612, 1008], ["A3", 842, 1191], ["A5", 420, 595]];
+          const match = known.find(([, w, h]) => Math.abs(width - w) < 3 && Math.abs(height - h) < 3 || Math.abs(width - h) < 3 && Math.abs(height - w) < 3);
+          return match ? match[0] : "Custom";
+        };
+        const dimensions = pages.map((page, index) => {
+          const size = page.getSize();
+          const rotation = ((page.getRotation().angle % 360) + 360) % 360;
+          const width = rotation === 90 || rotation === 270 ? size.height : size.width;
+          const height = rotation === 90 || rotation === 270 ? size.width : size.height;
+          return [index + 1, `${width.toFixed(1)} × ${height.toFixed(1)} pt`, paperName(width, height), width > height ? "Landscape" : width < height ? "Portrait" : "Square", `${rotation}°`];
+        });
+        const rowsToShow = action === "page-counter" ? rows : dimensions;
+        const header = action === "page-counter" ? ["Page", "Size", "Orientation", "Rotation"] : ["Page", "Size", "Paper", "Orientation", "Rotation"];
+        result.innerHTML = `<div><strong>${pageCount} page(s)</strong></div><table class="pdf-data-table"><thead><tr>${header.map((item) => `<th>${item}</th>`).join("")}</tr></thead><tbody>${rowsToShow.map((row) => `<tr>${row.map((item) => `<td>${escapeHtml(item)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+        return;
+      }
+      if (action === "attachments") {
+        const documentProxy = await loadPdfJsDocument(files[0]);
+        const attachments = await documentProxy.getAttachments();
+        const artifacts = Object.values(attachments || {}).map((attachment, index) => {
+          const safeName = (attachment.filename || `attachment-${index + 1}`).replace(/[<>:"/\\|?*\x00-\x1f]/g, "_").slice(0, 160);
+          return { bytes: attachment.content, type: "application/octet-stream", filename: safeName };
+        });
+        if (!artifacts.length) { result.textContent = "No embedded file attachments were found."; return; }
+        showDownloads(artifacts);
+        result.textContent = `Found ${artifacts.length} embedded attachment(s).`;
+        return;
+      }
+      if (action === "extract-images") {
+        const documentProxy = await loadPdfJsDocument(files[0]);
+        const artifacts = [];
+        const imageOps = new Set([
+          window.pdfjsLib.OPS.paintImageXObject,
+          window.pdfjsLib.OPS.paintJpegXObject,
+          window.pdfjsLib.OPS.paintInlineImageXObject
+        ]);
+        for (let pageNumber = 1; pageNumber <= documentProxy.numPages; pageNumber++) {
+          const page = await documentProxy.getPage(pageNumber);
+          const viewport = page.getViewport({ scale: 0.5 });
+          if (viewport.width * viewport.height > 20000000) throw new Error(`Page ${pageNumber} is too large to inspect safely.`);
+          const renderCanvas = document.createElement("canvas");
+          renderCanvas.width = Math.ceil(viewport.width);
+          renderCanvas.height = Math.ceil(viewport.height);
+          await page.render({ canvasContext: renderCanvas.getContext("2d"), viewport }).promise;
+          const operators = await page.getOperatorList();
+          const seen = new Set();
+          for (let opIndex = 0; opIndex < operators.fnArray.length; opIndex++) {
+            if (!imageOps.has(operators.fnArray[opIndex])) continue;
+            const args = operators.argsArray[opIndex] || [];
+            const imageId = args[0];
+            if (typeof imageId === "string" && seen.has(imageId)) continue;
+            if (typeof imageId === "string") seen.add(imageId);
+            let image = operators.fnArray[opIndex] === window.pdfjsLib.OPS.paintInlineImageXObject ? imageId : null;
+            if (!image && typeof imageId === "string") {
+              if (page.objs && page.objs.has(imageId)) image = page.objs.get(imageId);
+              else if (page.commonObjs && page.commonObjs.has(imageId)) image = page.commonObjs.get(imageId);
+            }
+            if (!image) continue;
+            const bitmap = image.bitmap || image;
+            const width = bitmap.width || bitmap.naturalWidth;
+            const height = bitmap.height || bitmap.naturalHeight;
+            if (!width || !height || width * height > 20000000) continue;
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const context = canvas.getContext("2d");
+            if (bitmap.data && bitmap.data.length) {
+              const pixels = bitmap.data;
+              const channels = Math.floor(pixels.length / (width * height));
+              if (![1, 3, 4].includes(channels)) continue;
+              const imageData = context.createImageData(width, height);
+              for (let pixel = 0; pixel < width * height; pixel++) {
+                const sourceOffset = pixel * channels, targetOffset = pixel * 4;
+                imageData.data[targetOffset] = pixels[sourceOffset];
+                imageData.data[targetOffset + 1] = channels === 1 ? pixels[sourceOffset] : pixels[sourceOffset + 1];
+                imageData.data[targetOffset + 2] = channels === 1 ? pixels[sourceOffset] : pixels[sourceOffset + 2];
+                imageData.data[targetOffset + 3] = channels === 4 ? pixels[sourceOffset + 3] : 255;
+              }
+              context.putImageData(imageData, 0, 0);
+            } else {
+              context.drawImage(bitmap, 0, 0, width, height);
+            }
+            const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+            if (blob) artifacts.push({ bytes: await blob.arrayBuffer(), type: "image/png", filename: `pdf-page-${pageNumber}-image-${artifacts.length + 1}.png` });
+            canvas.width = 0;
+            canvas.height = 0;
+            if (artifacts.length >= 100) break;
+          }
+          renderCanvas.width = 0;
+          renderCanvas.height = 0;
+          if (artifacts.length >= 100) break;
+        }
+        if (!artifacts.length) { result.textContent = "No extractable embedded image objects were found."; return; }
+        showDownloads(artifacts, "image");
+        result.textContent = `Extracted ${artifacts.length} embedded image object(s) as PNG.`;
+        return;
+      }
+      if (action === "color-space") {
+        const rows = [];
+        for (const [index, page] of pdfDocument.getPages().entries()) {
+          const resources = page.node.Resources();
+          const spacesRef = resources && resources.get(window.PDFLib.PDFName.of("ColorSpace"));
+          const spaces = spacesRef ? pdfDocument.context.lookup(spacesRef) : null;
+          if (spaces && typeof spaces.keys === "function") {
+            spaces.keys().forEach((key) => {
+              const value = pdfDocument.context.lookup(spaces.get(key));
+              rows.push([index + 1, "Resource", key.toString(), value ? value.toString() : "Unknown"]);
+            });
+          }
+          const xObjectsRef = resources && resources.get(window.PDFLib.PDFName.of("XObject"));
+          const xObjects = xObjectsRef ? pdfDocument.context.lookup(xObjectsRef) : null;
+          if (xObjects && typeof xObjects.keys === "function") {
+            xObjects.keys().forEach((key) => {
+              const object = pdfDocument.context.lookup(xObjects.get(key));
+              const dictionary = object && object.dict ? object.dict : object;
+              const subtype = dictionary && dictionary.get && dictionary.get(window.PDFLib.PDFName.of("Subtype"));
+              if (subtype && subtype.toString() === "/Image") {
+                const space = dictionary.get(window.PDFLib.PDFName.of("ColorSpace"));
+                rows.push([index + 1, "Image", key.toString(), space ? space.toString() : "Inherited or unknown"]);
+              }
+            });
+          }
+        }
+        result.innerHTML = rows.length
+          ? `<table class="pdf-data-table"><thead><tr><th>Page</th><th>Kind</th><th>Resource</th><th>Declared color space</th></tr></thead><tbody>${rows.map((row) => `<tr>${row.map((cell) => `<td>${escapeHtml(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table><small>These are declared resources; color profiles and transparency are not fully interpreted.</small>`
+          : "No explicit color space or image resources were found.";
+        return;
+      }
+      if (action === "redact" || action === "compress") {
+        const dpi = Number(document.getElementById("pdfRenderDpi").value);
+        if (action === "compress") {
+          const quality = Number(document.getElementById("pdfCompressQuality").value) / 100;
+          const bytes = await rasterizePdf(files[0], dpi, "image/jpeg", quality);
+          showPdfPreview(bytes, "compressed-rasterized.pdf");
+          const delta = files[0].size - bytes.length;
+          result.textContent = delta > 0
+            ? `Rasterized at ${dpi} DPI and reduced the file by ${formatBytes(delta)} (${Math.round(delta / files[0].size * 100)}%). Text and interactive features are not preserved.`
+            : `Rasterized at ${dpi} DPI, but the result is ${formatBytes(Math.abs(delta))} larger. Text and interactive features are not preserved.`;
+          return;
+        }
+        const pageNumber = Number(document.getElementById("pdfRedactPage").value);
+        const x = Number(document.getElementById("pdfRedactX").value);
+        const y = Number(document.getElementById("pdfRedactY").value);
+        const width = Number(document.getElementById("pdfRedactWidth").value);
+        const height = Number(document.getElementById("pdfRedactHeight").value);
+        if (!Number.isInteger(pageNumber) || pageNumber < 1 || pageNumber > pageCount || ![x, y, width, height].every(Number.isFinite) || x < 0 || y < 0 || width <= 0 || height <= 0) {
+          setError(`Enter a page from 1 to ${pageCount} and positive rectangle dimensions and position.`);
+          return;
+        }
+        const source = await loadPdfJsDocument(files[0]);
+        const sourcePage = await source.getPage(pageNumber);
+        const pageWidth = sourcePage.view[2] - sourcePage.view[0], pageHeight = sourcePage.view[3] - sourcePage.view[1];
+        if (x + width > pageWidth || y + height > pageHeight) { setError(`The redaction rectangle must fit within the page (${Math.round(pageWidth)} × ${Math.round(pageHeight)} pt).`); return; }
+        const bytes = await rasterizePdf(files[0], dpi, "image/png", 1, { pageIndex: pageNumber - 1, x, y, width, height });
+        showPdfPreview(bytes, "redacted.pdf");
+        result.textContent = "Redaction area was permanently covered in the flattened output. All pages are rasterized and original text and metadata are removed.";
+        return;
+      }
+      if (action === "metadata") {
+        const title = document.getElementById("pdfMetaTitle").value.trim();
+        const author = document.getElementById("pdfMetaAuthor").value.trim();
+        const subject = document.getElementById("pdfMetaSubject").value.trim();
+        const keywords = document.getElementById("pdfMetaKeywords").value.split(",").map((item) => item.trim()).filter(Boolean);
+        if (title) pdfDocument.setTitle(title);
+        if (author) pdfDocument.setAuthor(author);
+        if (subject) pdfDocument.setSubject(subject);
+        if (keywords.length) pdfDocument.setKeywords(keywords);
+        showPdfPreview(await pdfDocument.save(), "metadata-updated.pdf");
+        result.textContent = "Updated the document properties. Preview it below before downloading.";
+        return;
+      }
+      if (action === "remove-metadata") {
+        pdfDocument.setTitle("");
+        pdfDocument.setAuthor("");
+        pdfDocument.setSubject("");
+        pdfDocument.setKeywords([]);
+        pdfDocument.setCreator("");
+        pdfDocument.setProducer("");
+        pdfDocument.catalog.delete(window.PDFLib.PDFName.of("Metadata"));
+        showPdfPreview(await pdfDocument.save(), "metadata-removed.pdf");
+        result.textContent = "Removed standard document properties and the catalog XMP metadata reference.";
+        return;
+      }
+      if (action === "flatten") {
+        const form = pdfDocument.getForm();
+        const fieldCount = form.getFields().length;
+        if (fieldCount) form.flatten();
+        showPdfPreview(await pdfDocument.save(), "flattened.pdf");
+        result.textContent = fieldCount ? `Flattened ${fieldCount} form field(s).` : "No form fields were found; saved a PDF copy.";
+        return;
+      }
+      if (action === "to-images" || action === "to-jpg" || action === "to-png" || action === "to-webp" || action === "screenshot") {
+        const rendering = await loadPdfJsDocument(files[0]);
+        const selected = action === "screenshot"
+          ? [Number(document.getElementById("pdfScreenshotPage").value) - 1]
+          : parsePdfPageRange(document.getElementById("pdfPageRange").value, rendering.numPages);
+        if (!selected || !selected.length || selected.some((index) => index < 0 || index >= rendering.numPages)) {
+          setError(action === "screenshot" ? `Enter a page number from 1 to ${rendering.numPages}.` : `Enter valid pages from 1 to ${rendering.numPages}, such as 1-3, 5.`);
+          return;
+        }
+        if (selected.length > 50) { setError("Render 50 pages or fewer at a time."); return; }
+        const dpi = Number(document.getElementById("pdfRenderDpi").value);
+        const format = action === "to-jpg" ? "image/jpeg" : action === "to-webp" ? "image/webp" : "image/png";
+        const extension = format === "image/jpeg" ? "jpg" : format === "image/webp" ? "webp" : "png";
+        const baseName = files[0].name.replace(/\.pdf$/i, "") || "page";
+        const artifacts = [];
+        for (const index of selected) {
+          const page = await rendering.getPage(index + 1);
+          const viewport = page.getViewport({ scale: dpi / 72 });
+          if (viewport.width * viewport.height > 20000000) throw new Error(`Page ${index + 1} is too large at ${dpi} DPI. Choose a lower resolution.`);
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.ceil(viewport.width);
+          canvas.height = Math.ceil(viewport.height);
+          await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
+          const blob = await new Promise((resolve) => canvas.toBlob(resolve, format, format === "image/jpeg" ? 0.92 : undefined));
+          if (!blob) throw new Error(`Couldn't render page ${index + 1} as ${extension.toUpperCase()}.`);
+          if (blob.type !== format) throw new Error(`${extension.toUpperCase()} export is not supported by this browser.`);
+          artifacts.push({ bytes: await blob.arrayBuffer(), type: format, filename: `${baseName}-page-${index + 1}.${extension}` });
+          canvas.width = 0;
+          canvas.height = 0;
+        }
+        showDownloads(artifacts, "image");
+        result.textContent = `Rendered ${artifacts.length} page(s) at ${dpi} DPI.`;
+        return;
+      }
+      if (action === "to-text" || action === "word-counter" || action === "to-html") {
+        const pages = await extractPdfText(files[0]);
+        const text = pages.map((page, index) => `Page ${index + 1}\n${page}`).join("\n\n");
+        if (action === "word-counter") {
+          const extracted = pages.join(" ");
+          const words = extracted.trim() ? extracted.trim().split(/\s+/).length : 0;
+          result.innerHTML = `<div><strong>${words.toLocaleString()} words</strong></div><div>${extracted.length.toLocaleString()} characters · ${pages.length} pages with extractable text</div>`;
+          return;
+        }
+        const html = `<!doctype html><html lang="en"><meta charset="utf-8"><title>${escapeHtml(files[0].name)}</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:50rem;margin:3rem auto;padding:0 1rem}article{white-space:pre-wrap;border-bottom:1px solid #ddd;padding:1rem 0}</style><body>${pages.map((page, index) => `<article><h2>Page ${index + 1}</h2>${escapeHtml(page)}</article>`).join("")}</body></html>`;
+        const filename = files[0].name.replace(/\.pdf$/i, "");
+        const artifact = action === "to-html"
+          ? { bytes: new TextEncoder().encode(html), type: "text/html;charset=utf-8", filename: `${filename || "document"}.html`, previewText: html }
+          : { bytes: new TextEncoder().encode(text), type: "text/plain;charset=utf-8", filename: `${filename || "document"}.txt`, previewText: text };
+        showDownloads([artifact], "text");
+        result.textContent = action === "to-text" ? "Extracted the selectable text layer. Scanned pages without OCR text may be empty." : "Created simple HTML from the selectable text layer; page layout and images are not preserved.";
+        return;
+      }
+      if (action === "version" || action === "structure" || action === "size-analyzer" || action === "fonts") {
+        const bytes = new Uint8Array(await files[0].arrayBuffer());
+        const version = new TextDecoder().decode(bytes.subarray(0, 8)).match(/%PDF-(\d\.\d)/);
+        const objectTypes = new Map();
+        for (const [, object] of pdfDocument.context.enumerateIndirectObjects()) {
+          const type = ["PDFRawStream", "PDFDict", "PDFArray", "PDFStream", "PDFName", "PDFNumber", "PDFString", "PDFHexString", "PDFBool", "PDFNull"]
+            .find((name) => window.PDFLib[name] && object instanceof window.PDFLib[name]) || "Other";
+          objectTypes.set(type, (objectTypes.get(type) || 0) + 1);
+        }
+        const fontRows = [];
+        const pages = pdfDocument.getPages();
+        pages.forEach((page, pageIndex) => {
+          const resources = page.node.Resources();
+          const fontRef = resources && resources.get(window.PDFLib.PDFName.of("Font"));
+          const fontDictionary = fontRef ? pdfDocument.context.lookup(fontRef) : null;
+          if (!fontDictionary || typeof fontDictionary.keys !== "function") return;
+          fontDictionary.keys().forEach((fontKey) => {
+            const font = pdfDocument.context.lookup(fontDictionary.get(fontKey));
+            const baseFont = font && font.get && font.get(window.PDFLib.PDFName.of("BaseFont"));
+            const descriptorRef = font && font.get && font.get(window.PDFLib.PDFName.of("FontDescriptor"));
+            const descriptor = descriptorRef ? pdfDocument.context.lookup(descriptorRef) : null;
+            const embedded = descriptor && ["FontFile", "FontFile2", "FontFile3"].some((key) => descriptor.get(window.PDFLib.PDFName.of(key)));
+            fontRows.push([pageIndex + 1, fontKey.toString(), baseFont ? baseFont.toString() : "Unknown", embedded ? "Embedded" : "Not detected"]);
+          });
+        });
+        let rows;
+        if (action === "fonts") {
+          rows = fontRows.length
+            ? `<table class="pdf-data-table"><thead><tr><th>Page</th><th>Resource</th><th>Font</th><th>Embedding</th></tr></thead><tbody>${fontRows.map((row) => `<tr>${row.map((cell) => `<td>${escapeHtml(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table>`
+            : "<p>No page font resources were found.</p>";
+        } else if (action === "size-analyzer") {
+          const objects = [...objectTypes.entries()].sort((a, b) => b[1] - a[1]);
+          rows = `<div><strong>${formatBytes(files[0].size)}</strong> · ${pageCount} pages</div><div>PDF object types: ${objects.map(([type, count]) => `${escapeHtml(type.replace(/^PDF/, ""))}: ${count}`).join(" · ") || "none"}</div><p>This is a structural estimate; embedded image/font byte sizes are not decoded separately.</p>`;
+        } else if (action === "version") {
+          rows = `<div><strong>Header version:</strong> ${escapeHtml(version ? version[1] : "Not found")}</div><div><strong>Encrypted:</strong> ${pdfDocument.isEncrypted ? "Yes" : "No"}</div><div><strong>Tagged structure:</strong> ${pdfDocument.catalog.get(window.PDFLib.PDFName.of("MarkInfo")) ? "Present" : "Not detected"}</div>`;
+        } else {
+          const objectSummary = [...objectTypes.entries()].sort((a, b) => b[1] - a[1]).map(([type, count]) => `${type.replace(/^PDF/, "")}: ${count}`).join(", ");
+          const annotationCount = pages.reduce((total, page) => total + (page.node.Annots() ? page.node.Annots().size() : 0), 0);
+          rows = `<div><strong>PDF version:</strong> ${escapeHtml(version ? version[1] : "Not found")}</div><div><strong>Pages:</strong> ${pageCount}</div><div><strong>Form fields:</strong> ${pdfDocument.getForm().getFields().length}</div><div><strong>Annotations:</strong> ${annotationCount}</div><div><strong>Indirect objects:</strong> ${escapeHtml(objectSummary || "None")}</div>`;
+        }
+        result.innerHTML = rows;
+        return;
       }
 
-      if (action === "extract") {
+      let pageIndices = null;
+      if (["extract", "delete", "duplicate", "rotate", "watermark"].includes(action)) {
+        pageIndices = parsePdfPageRange(document.getElementById("pdfPageRange").value, pageCount);
+        if (!pageIndices || !pageIndices.length) { setError(`Enter valid page numbers from 1 to ${pageCount}, such as 1-3, 5.`); return; }
+      }
+
+      if (action === "split") {
+        const pagesPerFile = Number(document.getElementById("pdfSplitSize").value);
+        if (!Number.isInteger(pagesPerFile) || pagesPerFile < 1 || pagesPerFile > 500) { setError("Pages per file must be a whole number from 1 to 500."); return; }
+        const artifacts = [];
+        for (let start = 0, part = 1; start < pageCount; start += pagesPerFile, part++) {
+          const output = await window.PDFLib.PDFDocument.create();
+          const indices = Array.from({ length: Math.min(pagesPerFile, pageCount - start) }, (_, index) => start + index);
+          (await output.copyPages(pdfDocument, indices)).forEach((page) => output.addPage(page));
+          artifacts.push({ bytes: await output.save(), filename: `split-${String(part).padStart(3, "0")}.pdf` });
+        }
+        showPdfPreview(artifacts[0].bytes, artifacts[0].filename, artifacts);
+        result.textContent = `Created ${artifacts.length} PDF part(s). Each part has its own download link below the preview.`;
+      } else if (action === "extract" || action === "delete" || action === "reorder" || action === "organizer" || action === "duplicate" || action === "reverse" || action === "odd-even") {
+        let indices;
+        if (action === "extract") indices = pageIndices;
+        else if (action === "delete") {
+          const removed = new Set(pageIndices);
+          indices = Array.from({ length: pageCount }, (_, index) => index).filter((index) => !removed.has(index));
+          if (!indices.length) { setError("Choose fewer pages to remove so at least one page remains."); return; }
+        }         else if (action === "reorder" || action === "organizer") {
+          indices = parsePdfPageOrder(document.getElementById("pdfPageOrder").value, pageCount);
+          if (!indices) { setError(`Enter every page number from 1 to ${pageCount} exactly once, separated by commas.`); return; }
+        } else if (action === "duplicate") {
+          const duplicates = new Set(pageIndices);
+          indices = [];
+          for (let index = 0; index < pageCount; index++) {
+            indices.push(index);
+            if (duplicates.has(index)) indices.push(index);
+          }
+        } else if (action === "reverse") {
+          indices = Array.from({ length: pageCount }, (_, index) => pageCount - index - 1);
+        } else {
+          const parity = document.getElementById("pdfOddEven").value === "odd" ? 0 : 1;
+          indices = Array.from({ length: pageCount }, (_, index) => index).filter((index) => index % 2 === parity);
+        }
+        if (!indices.length) { setError("There are no pages in that selection to save."); return; }
         const extracted = await window.PDFLib.PDFDocument.create();
-        const pages = await extracted.copyPages(pdfDocument, pageIndices);
+        const pages = await extracted.copyPages(pdfDocument, indices);
         pages.forEach((page) => extracted.addPage(page));
-        showPdfPreview(await extracted.save(), "extracted-pages.pdf");
-        result.textContent = `Extracted ${pageIndices.length} page(s). Preview it below before downloading.`;
+        const filename = action === "extract" ? "extracted-pages.pdf" : action === "delete" ? "pages-removed.pdf" : action === "reorder" || action === "organizer" ? "reordered.pdf" : action === "duplicate" ? "duplicated-pages.pdf" : action === "reverse" ? "reversed.pdf" : `${document.getElementById("pdfOddEven").value}-pages.pdf`;
+        showPdfPreview(await extracted.save(), filename);
+        result.textContent = action === "extract" ? `Extracted ${indices.length} page(s). Preview it below before downloading.` : `Created a ${indices.length}-page PDF. Preview it below before downloading.`;
       } else if (action === "rotate") {
         const turn = Number(document.getElementById("pdfRotation").value);
         for (const index of pageIndices) {
@@ -457,39 +1376,264 @@ function openPdfTool(tool, initialFile) {
         const text = document.getElementById("pdfWatermarkText").value.trim();
         if (!text) { setError("Enter watermark text first."); return; }
         const font = await pdfDocument.embedFont(window.PDFLib.StandardFonts.Helvetica);
+        const size = Number(document.getElementById("pdfWatermarkSize").value);
         const opacity = Number(document.getElementById("pdfWatermarkOpacity").value) / 100;
-        for (const page of pdfDocument.getPages()) {
+        const mode = document.getElementById("pdfWatermarkMode").value;
+        const textWidth = font.widthOfTextAtSize(text, size);
+        let patternMarks = 0;
+        for (const index of pageIndices) {
+          const page = pdfDocument.getPages()[index];
           const { width, height } = page.getSize();
-          const size = Math.max(18, Math.min(42, width / 14));
-          page.drawText(text, {
-            x: width * 0.15,
-            y: height * 0.48,
-            size,
-            font,
-            color: window.PDFLib.rgb(0.55, 0.55, 0.55),
-            opacity,
-            rotate: window.PDFLib.degrees(-32)
-          });
+          if (mode === "pattern") {
+            const stepX = Math.max(textWidth + size * 1.5, size * 3);
+            const stepY = size * 3.5;
+            for (let row = 0, y = -size; y < height + size; row++, y += stepY) {
+              const offset = row % 2 ? stepX / 2 : 0;
+              for (let x = -stepX; x < width + stepX; x += stepX) {
+                if (++patternMarks > 10000) throw new Error("This pattern would add too many marks. Increase the text size or choose fewer pages.");
+                page.drawText(text, {
+                  x: x + offset,
+                  y,
+                  size,
+                  font,
+                  color: window.PDFLib.rgb(0.55, 0.55, 0.55),
+                  opacity,
+                  rotate: window.PDFLib.degrees(-32)
+                });
+              }
+            }
+          } else {
+            page.drawText(text, {
+              x: (width - textWidth) / 2,
+              y: height / 2,
+              size,
+              font,
+              color: window.PDFLib.rgb(0.55, 0.55, 0.55),
+              opacity,
+              rotate: window.PDFLib.degrees(-32)
+            });
+          }
         }
         showPdfPreview(await pdfDocument.save(), "watermarked.pdf");
-        result.textContent = "Added the watermark to every page. Preview it below before downloading.";
+        result.textContent = `Added the ${mode === "pattern" ? "tiled pattern" : "watermark"} to ${pageIndices.length} page(s). Preview it below before downloading.`;
+      } else if (action === "page-numbers" || action === "date" || action === "header-footer") {
+        const font = await pdfDocument.embedFont(window.PDFLib.StandardFonts.Helvetica);
+        const pages = pdfDocument.getPages();
+        const numberStart = Number(document.getElementById("pdfNumberStart")?.value);
+        const numberSize = Number(document.getElementById("pdfNumberSize")?.value);
+        const dateValue = document.getElementById("pdfDate")?.value;
+        const textSize = action === "page-numbers" ? numberSize : 10;
+        if (action === "page-numbers" && (!Number.isInteger(numberStart) || numberStart < 1 || !Number.isFinite(numberSize) || numberSize < 6 || numberSize > 72)) {
+          setError("Choose a page number of 1 or higher and a text size from 6 to 72 pt."); return;
+        }
+        if (action === "date" && !dateValue) { setError("Choose a date to add."); return; }
+        const dateText = dateValue ? new Date(`${dateValue}T00:00:00`).toLocaleDateString() : "";
+        const header = document.getElementById("pdfHeaderText")?.value.trim() || "";
+        const footer = document.getElementById("pdfFooterText")?.value.trim() || "";
+        if (action === "header-footer" && !header && !footer) { setError("Enter header text, footer text, or both."); return; }
+        pages.forEach((page, index) => {
+          const { width, height } = page.getSize();
+          if (action === "page-numbers" || action === "date") {
+            const text = action === "page-numbers" ? String(numberStart + index) : dateText;
+            const position = document.getElementById(action === "page-numbers" ? "pdfNumberPosition" : "pdfDatePosition").value;
+            const textWidth = font.widthOfTextAtSize(text, textSize);
+            const x = position.endsWith("right") ? width - textWidth - 24 : position.endsWith("center") ? (width - textWidth) / 2 : 24;
+            const y = position.startsWith("top") ? height - textSize - 20 : 18;
+            page.drawText(text, { x: Math.max(12, x), y: Math.max(12, y), size: textSize, font, color: window.PDFLib.rgb(0.25, 0.25, 0.3) });
+          } else {
+            const drawLine = (text, y) => {
+              const resolved = text.replace(/\{page\}/gi, String(index + 1)).replace(/\{pages\}/gi, String(pageCount));
+              const textWidth = font.widthOfTextAtSize(resolved, 10);
+              page.drawText(resolved, { x: Math.max(18, (width - textWidth) / 2), y, size: 10, font, color: window.PDFLib.rgb(0.25, 0.25, 0.3) });
+            };
+            if (header) drawLine(header, height - 24);
+            if (footer) drawLine(footer, 14);
+          }
+        });
+        const filename = action === "page-numbers" ? "numbered.pdf" : action === "date" ? "dated.pdf" : "header-footer.pdf";
+        showPdfPreview(await pdfDocument.save(), filename);
+        result.textContent = `Updated ${pageCount} page(s). Preview the PDF below before downloading.`;
+      } else if (action === "annotate" || action === "editor" || action === "studio" || action === "sign" || action === "bates") {
+        const pages = pdfDocument.getPages();
+        const font = await pdfDocument.embedFont(action === "sign" ? window.PDFLib.StandardFonts.TimesRomanItalic : window.PDFLib.StandardFonts.Helvetica);
+        if (action === "bates") {
+          const prefix = document.getElementById("pdfBatesPrefix").value;
+          const start = Number(document.getElementById("pdfBatesStart").value);
+          const digits = Number(document.getElementById("pdfBatesDigits").value);
+          const position = document.getElementById("pdfBatesPosition").value;
+          if (!Number.isInteger(start) || start < 1 || !Number.isInteger(digits) || digits < 1 || digits > 12) { setError("Use a starting number of 1 or higher and 1 to 12 digits."); return; }
+          pages.forEach((page, index) => {
+            const text = `${prefix}${String(start + index).padStart(digits, "0")}`;
+            const { width, height } = page.getSize();
+            const textWidth = font.widthOfTextAtSize(text, 10);
+            const x = position.endsWith("right") ? width - textWidth - 24 : (width - textWidth) / 2;
+            const y = position.startsWith("top") ? height - 24 : 18;
+            page.drawText(text, { x: Math.max(12, x), y: Math.max(12, y), size: 10, font, color: window.PDFLib.rgb(0.2, 0.2, 0.24) });
+          });
+          showPdfPreview(await pdfDocument.save(), "bates-numbered.pdf");
+          result.textContent = `Added sequential Bates numbers to ${pageCount} page(s).`;
+          return;
+        }
+        const pageNumber = Number(document.getElementById(action === "sign" ? "pdfSignaturePage" : "pdfAnnotationPage").value);
+        const x = Number(document.getElementById(action === "sign" ? "pdfSignatureX" : "pdfAnnotationX").value);
+        const y = Number(document.getElementById(action === "sign" ? "pdfSignatureY" : "pdfAnnotationY").value);
+        const size = Number(document.getElementById(action === "sign" ? "pdfSignatureSize" : "pdfAnnotationSize").value);
+        if (!Number.isInteger(pageNumber) || pageNumber < 1 || pageNumber > pageCount || ![x, y, size].every(Number.isFinite) || x < 0 || y < 0 || size < 6 || size > 72) { setError(`Enter a page from 1 to ${pageCount} and valid size and position values.`); return; }
+        const page = pages[pageNumber - 1];
+        const pageSize = page.getSize();
+        if (x >= pageSize.width || y >= pageSize.height) { setError("The chosen position must be within the page bounds."); return; }
+        if (action === "sign") {
+          const text = document.getElementById("pdfSignatureText").value.trim();
+          if (!text) { setError("Enter the signature text."); return; }
+          page.drawText(text, { x, y, size, font, color: window.PDFLib.rgb(0.12, 0.18, 0.35) });
+        } else if (document.getElementById("pdfAnnotationMode").value === "highlight") {
+          const width = Number(document.getElementById("pdfAnnotationWidth").value);
+          const height = Number(document.getElementById("pdfAnnotationHeight").value);
+          if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0 || x + width > pageSize.width || y + height > pageSize.height) { setError("The highlight rectangle must have positive dimensions and fit on the page."); return; }
+          page.drawRectangle({ x, y, width, height, color: window.PDFLib.rgb(1, 0.9, 0.2), opacity: 0.35 });
+        } else {
+          const text = document.getElementById("pdfAnnotationText").value.trim();
+          if (!text) { setError("Enter note text or choose the highlight option."); return; }
+          page.drawText(text, { x, y, size, font, color: window.PDFLib.rgb(0.18, 0.18, 0.22) });
+        }
+        showPdfPreview(await pdfDocument.save(), action === "sign" ? "signed.pdf" : "annotated.pdf");
+        result.textContent = action === "sign" ? "Added a typed signature. It is not a cryptographic digital signature." : "Added the selected annotation. Form editing is not included in this lightweight editor.";
+      } else if (action === "crop" || action === "margins") {
+        const prefix = action === "crop" ? "pdfCrop" : "pdfMargin";
+        const values = ["Top", "Right", "Bottom", "Left"].map((side) => Number(document.getElementById(`${prefix}${side}`).value));
+        if (values.some((value) => !Number.isFinite(value) || value < 0)) { setError("Enter non-negative margin values in points."); return; }
+        for (const page of pdfDocument.getPages()) {
+          if (action === "crop") {
+            const box = page.getCropBox();
+            const [top, right, bottom, left] = values;
+            if (left + right >= box.width || top + bottom >= box.height) { setError("Crop margins must leave a positive page width and height."); return; }
+            page.setCropBox(box.x + left, box.y + bottom, box.width - left - right, box.height - top - bottom);
+          } else {
+            const [top, right, bottom, left] = values;
+            if (page.getWidth() + left + right > 14400 || page.getHeight() + top + bottom > 14400) { setError("The new page size cannot exceed 14,400 pt in either direction."); return; }
+            page.translateContent(left, bottom);
+            const annotations = page.node.Annots();
+            if (annotations) {
+              const rectName = window.PDFLib.PDFName.of("Rect");
+              for (let index = 0; index < annotations.size(); index++) {
+                const annotation = pdfDocument.context.lookup(annotations.lookup(index));
+                const rect = annotation.lookup(rectName);
+                if (!rect || rect.size() !== 4) continue;
+                const translatedRect = [0, 1, 2, 3].map((coordinate) =>
+                  rect.lookup(coordinate).asNumber() + (coordinate % 2 === 0 ? left : bottom)
+                );
+                annotation.set(rectName, pdfDocument.context.obj(translatedRect));
+              }
+            }
+            page.setSize(page.getWidth() + left + right, page.getHeight() + top + bottom);
+          }
+        }
+        showPdfPreview(await pdfDocument.save(), action === "crop" ? "cropped.pdf" : "margins-added.pdf");
+        result.textContent = action === "crop" ? "Trimmed the page view. Preview it below before downloading." : "Added margins around the page content. Preview it below before downloading.";
+      } else if (action === "resize") {
+        const width = Number(document.getElementById("pdfResizeWidth").value);
+        const height = Number(document.getElementById("pdfResizeHeight").value);
+        if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0 || width > 14400 || height > 14400) {
+          setError("Enter page dimensions greater than 0 and no larger than 14,400 pt."); return;
+        }
+        for (const page of pdfDocument.getPages()) {
+          const size = page.getSize();
+          page.scaleContent(width / size.width, height / size.height);
+          page.scaleAnnotations(width / size.width, height / size.height);
+          page.setSize(width, height);
+        }
+        showPdfPreview(await pdfDocument.save(), "resized.pdf");
+        result.textContent = `Resized ${pageCount} page(s) to ${width} × ${height} pt.`;
+      } else if (action === "nup" || action === "booklet") {
+        const pages = pdfDocument.getPages();
+        const size = pages[0].getSize();
+        const perSheet = action === "nup" ? Number(document.getElementById("pdfNupCount").value) : null;
+        const columns = perSheet === 6 || perSheet === 9 ? 3 : perSheet === 16 ? 4 : 2;
+        const rows = perSheet === 2 ? 1 : perSheet === 6 ? 2 : columns;
+        const outputWidth = size.width * (action === "nup" ? columns : 2);
+        const outputHeight = size.height * (action === "nup" ? rows : 1);
+        if (outputWidth > 14400 || outputHeight > 14400) { setError("The sheet layout would exceed 14,400 pt. Use a smaller source page size."); return; }
+        const embedded = await pdfDocument.embedPages(pages);
+        const output = await window.PDFLib.PDFDocument.create();
+        if (action === "nup") {
+          for (let start = 0; start < pageCount; start += perSheet) {
+            const sheet = output.addPage([size.width * columns, size.height * rows]);
+            for (let slot = 0; slot < perSheet && start + slot < pageCount; slot++) {
+              const source = embedded[start + slot];
+              const col = slot % columns, row = Math.floor(slot / columns);
+              const cellWidth = size.width, cellHeight = size.height;
+              const scale = Math.min(cellWidth / source.width, cellHeight / source.height);
+              const drawWidth = source.width * scale, drawHeight = source.height * scale;
+              sheet.drawPage(source, {
+                x: col * cellWidth + (cellWidth - drawWidth) / 2,
+                y: (rows - row - 1) * cellHeight + (cellHeight - drawHeight) / 2,
+                width: drawWidth,
+                height: drawHeight
+              });
+            }
+          }
+        } else {
+          const paddedCount = Math.ceil(pageCount / 4) * 4;
+          for (let sheetIndex = 0; sheetIndex < paddedCount / 4; sheetIndex++) {
+            const pairs = [
+              [paddedCount - 1 - 2 * sheetIndex, 2 * sheetIndex],
+              [2 * sheetIndex + 1, paddedCount - 2 - 2 * sheetIndex]
+            ];
+            for (const pair of pairs) {
+              const sheet = output.addPage([size.width * 2, size.height]);
+              pair.forEach((pageNumber, side) => {
+                if (pageNumber >= pageCount) return;
+                const source = embedded[pageNumber];
+                const scale = Math.min(size.width / source.width, size.height / source.height);
+                const drawWidth = source.width * scale, drawHeight = source.height * scale;
+                sheet.drawPage(source, {
+                  x: side * size.width + (size.width - drawWidth) / 2,
+                  y: (size.height - drawHeight) / 2,
+                  width: drawWidth,
+                  height: drawHeight
+                });
+              });
+            }
+          }
+        }
+        showPdfPreview(await output.save(), action === "nup" ? "n-up.pdf" : "booklet.pdf");
+        result.textContent = action === "nup" ? `Arranged the pages ${document.getElementById("pdfNupCount").value} per sheet.` : `Prepared a ${Math.ceil(pageCount / 4) * 4}-page booklet layout, including blank pages where needed.`;
       }
     } catch (error) {
       setError(`Couldn't process this file: ${error instanceof Error ? error.message : "Unexpected PDF error."}`);
     }
   };
 
-  fileInput.addEventListener("change", () => {
+  fileInput.addEventListener("change", async () => {
     clearPreview();
     files = Array.from(fileInput.files || []);
     showFiles();
     result.textContent = "";
+    if (action === "metadata" && files.length) {
+      try {
+        const source = await loadDocument(files[0]);
+        document.getElementById("pdfMetaTitle").value = source.getTitle() || "";
+        document.getElementById("pdfMetaAuthor").value = source.getAuthor() || "";
+        document.getElementById("pdfMetaSubject").value = source.getSubject() || "";
+        document.getElementById("pdfMetaKeywords").value = source.getKeywords() || "";
+      } catch (error) {
+        setError(`Couldn't read document properties: ${error instanceof Error ? error.message : "Unexpected PDF error."}`);
+      }
+    }
     if (action === "info" && files.length) run();
   });
   document.getElementById("runPdfTool").addEventListener("click", run);
   const opacity = document.getElementById("pdfWatermarkOpacity");
   if (opacity) opacity.addEventListener("input", () => {
     document.getElementById("pdfOpacityValue").textContent = `${opacity.value}%`;
+  });
+  const watermarkSize = document.getElementById("pdfWatermarkSize");
+  if (watermarkSize) watermarkSize.addEventListener("input", () => {
+    document.getElementById("pdfWatermarkSizeValue").textContent = `${watermarkSize.value} pt`;
+  });
+  const compressQuality = document.getElementById("pdfCompressQuality");
+  if (compressQuality) compressQuality.addEventListener("input", () => {
+    document.getElementById("pdfCompressQualityValue").textContent = `${compressQuality.value}%`;
   });
   showFiles();
   if (action === "info" && initialFile) run();
@@ -509,6 +1653,13 @@ function parsePdfPageRange(value, pageCount) {
     for (let page = start; page <= end; page++) pages.add(page - 1);
   }
   return pages.size ? [...pages].sort((a, b) => a - b) : null;
+}
+function parsePdfPageOrder(value, pageCount) {
+  const parts = value.split(",").map((part) => part.trim());
+  if (parts.length !== pageCount || parts.some((part) => !/^\d+$/.test(part))) return null;
+  const indices = parts.map((part) => Number(part) - 1);
+  if (indices.some((index) => index < 0 || index >= pageCount) || new Set(indices).size !== pageCount) return null;
+  return indices;
 }
 
 function readTextFile(file, callback) {
@@ -712,6 +1863,8 @@ dialog.addEventListener("click", (event) => { if (event.target === dialog) dialo
 dialog.addEventListener("close", () => {
   if (imageObjectUrl) { URL.revokeObjectURL(imageObjectUrl); imageObjectUrl = null; }
   if (pdfPreviewUrl) { URL.revokeObjectURL(pdfPreviewUrl); pdfPreviewUrl = null; }
+  pdfOutputUrls.forEach((url) => URL.revokeObjectURL(url));
+  pdfOutputUrls = [];
 });
 document.getElementById("seeRecent").addEventListener("click", () => {
   if (!recentFiles.length) { showToast("Your recent files will appear here."); return; }
