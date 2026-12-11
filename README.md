@@ -8,6 +8,9 @@ SheetJS. These libraries process selected files locally; document contents are
 not uploaded.
 Dropping a file detects common formats from signatures, MIME types, and file
 extensions, then offers relevant tools for the detected format.
+The interface follows the operating-system color scheme by default. Use the
+theme control in the top bar to cycle between system, light, and dark modes;
+the selected preference is saved on the device.
 
 The Design collection includes local browser-based equivalents for all 45
 tools listed in JellyKit's Design category. It covers color conversion and

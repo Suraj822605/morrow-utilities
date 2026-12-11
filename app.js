@@ -207,6 +207,38 @@ function showToast(message) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
 }
+const themeButton = document.getElementById("themeToggle");
+const systemThemeQuery = window.matchMedia("(prefers-color-scheme: dark)");
+let themePreference = "system";
+function applyTheme(preference, persist) {
+  themePreference = preference;
+  const isDark = preference === "dark" || preference === "system" && systemThemeQuery.matches;
+  document.documentElement.dataset.theme = preference;
+  document.documentElement.classList.toggle("theme-dark", isDark);
+  document.documentElement.style.colorScheme = isDark ? "dark" : "light";
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.content = isDark ? "#0b1220" : "#f6f7fb";
+  const nextTheme = preference === "system" ? "light" : preference === "light" ? "dark" : "system";
+  const names = { system: "System", light: "Light", dark: "Dark" };
+  themeButton.textContent = preference === "system" ? "◐" : preference === "light" ? "☀" : "☾";
+  themeButton.setAttribute("aria-label", `Theme: ${names[preference]}. Click to switch to ${names[nextTheme]}.`);
+  themeButton.title = `Theme: ${names[preference]}`;
+  if (persist) {
+    try { localStorage.setItem("morrow-theme", preference); }
+    catch { showToast("Couldn't save this theme preference on your device."); }
+  }
+}
+const savedTheme = document.documentElement.dataset.theme;
+applyTheme(savedTheme === "light" || savedTheme === "dark" ? savedTheme : "system", false);
+themeButton.addEventListener("click", () => {
+  const next = themePreference === "system" ? "light" : themePreference === "light" ? "dark" : "system";
+  applyTheme(next, true);
+});
+const updateSystemTheme = () => {
+  if (themePreference === "system") applyTheme("system", false);
+};
+if (systemThemeQuery.addEventListener) systemThemeQuery.addEventListener("change", updateSystemTheme);
+else if (systemThemeQuery.addListener) systemThemeQuery.addListener(updateSystemTheme);
 function setView(view, category) {
   activeView = view || "home";
   activeCategory = category || "All tools";
