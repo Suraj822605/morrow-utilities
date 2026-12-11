@@ -1,16 +1,17 @@
 const tools = [
   { id: "image-resizer", name: "Image Resizer", description: "Resize a picture in a few clicks.", category: "Images", icon: "↗", tone: "lilac", type: "image" },
   { id: "image-compressor", name: "Image Compressor", description: "Shrink an image without leaving your browser.", category: "Images", icon: "◉", tone: "peach", type: "image-compress" },
-  { id: "image-inspector", name: "Image Inspector", description: "Check image dimensions and file details.", category: "Images", icon: "⌕", tone: "blue", type: "image-info" },
+  { id: "image-inspector", name: "Image Dimensions", description: "Check width, height, aspect ratio and file details.", category: "Images", icon: "⌕", tone: "blue", type: "image-info" },
   { id: "image-converter", name: "Image Converter", description: "Export an image as PNG, JPG or WebP.", category: "Images", icon: "⇄", tone: "lilac", type: "image-action", action: "convert" },
   { id: "image-cropper", name: "Image Cropper", description: "Crop an image by entering its pixel bounds.", category: "Images", icon: "▣", tone: "peach", type: "image-action", action: "crop" },
-  { id: "image-rotate", name: "Rotate & Flip", description: "Turn an image or mirror it across an axis.", category: "Images", icon: "⟳", tone: "blue", type: "image-action", action: "rotate" },
-  { id: "image-grayscale", name: "Grayscale Filter", description: "Create a monochrome version of an image.", category: "Images", icon: "◐", tone: "blue", type: "image-action", action: "grayscale" },
-  { id: "image-sepia", name: "Sepia Effect", description: "Give an image a warm, vintage tone.", category: "Images", icon: "◒", tone: "yellow", type: "image-action", action: "sepia" },
+  { id: "image-rotate", name: "Image Rotator", description: "Rotate, flip and straighten an image.", category: "Images", icon: "⟳", tone: "blue", type: "image-action", action: "rotate" },
+  { id: "image-grayscale", name: "Grayscale Image", description: "Convert a photo to black and white.", category: "Images", icon: "◐", tone: "blue", type: "image-action", action: "grayscale" },
+  { id: "image-sepia", name: "Sepia Filter", description: "Apply a warm vintage brown tone.", category: "Images", icon: "◒", tone: "yellow", type: "image-action", action: "sepia" },
   { id: "image-blur", name: "Blur Image", description: "Apply a soft blur before downloading.", category: "Images", icon: "◌", tone: "lilac", type: "image-action", action: "blur" },
-  { id: "image-watermark", name: "Add Watermark", description: "Place a text mark over an image.", category: "Images", icon: "T", tone: "green", type: "image-action", action: "watermark" },
-  { id: "image-palette", name: "Color Palette", description: "Sample the dominant colors in an image.", category: "Images", icon: "◉", tone: "peach", type: "image-action", action: "palette" },
-  { id: "image-base64", name: "Image to Base64", description: "Create a data URI from a local image.", category: "Images", icon: "01", tone: "yellow", type: "image-action", action: "base64" },
+  { id: "image-watermark", name: "Image Watermark", description: "Stamp text across an image.", category: "Images", icon: "T", tone: "green", type: "image-action", action: "watermark" },
+  { id: "image-palette", name: "Color Extractor", description: "Pull dominant colors out of a local image.", category: "Images", icon: "◉", tone: "peach", type: "image-action", action: "palette" },
+  { id: "image-base64", name: "Image to Base64", description: "Encode an image as a Base64 data URI.", category: "Images", icon: "01", tone: "yellow", type: "image-action", action: "base64" },
+  ...window.imageToolCatalog,
   { id: "pdf-merge", name: "Merge PDFs", description: "Combine PDF files into one document.", category: "PDF", icon: "＋", tone: "peach", type: "pdf", action: "merge" },
   { id: "pdf-split", name: "Split PDF", description: "Break a document into smaller PDFs by page count.", category: "PDF", icon: "⫶", tone: "blue", type: "pdf", action: "split" },
   { id: "pdf-extract", name: "Extract PDF Pages", description: "Save selected pages as a new PDF.", category: "PDF", icon: "▣", tone: "blue", type: "pdf", action: "extract" },
@@ -72,15 +73,60 @@ const tools = [
   { id: "pdf-presentation", name: "PDF Presentation Mode", description: "Present pages full-screen with keyboard navigation.", category: "PDF", icon: "▶", tone: "yellow", type: "pdf", action: "presentation" },
   { id: "text-analyzer", name: "Text Analyzer", description: "Words, characters, lines and reading time.", category: "Text", icon: "¶", tone: "peach", type: "text" },
   { id: "case-converter", name: "Case Converter", description: "Switch between common text cases.", category: "Text", icon: "Aa", tone: "yellow", type: "case" },
+  ...window.textToolCatalog,
   { id: "json-formatter", name: "JSON Formatter", description: "Format, check and tidy up JSON.", category: "Developer", icon: "{ }", tone: "blue", type: "json" },
   { id: "base64", name: "Base64 Converter", description: "Encode or decode text locally.", category: "Developer", icon: "01", tone: "lilac", type: "base64" },
   { id: "password-generator", name: "Password Generator", description: "Make a strong password on this device.", category: "Developer", icon: "✳", tone: "green", type: "password" },
   { id: "csv-preview", name: "CSV Previewer", description: "Open a CSV and get a quick table preview.", category: "Data", icon: "▦", tone: "green", type: "csv" },
   { id: "unit-converter", name: "Unit Converter", description: "Quickly convert length, weight and temperature.", category: "Everyday", icon: "⇄", tone: "yellow", type: "units" },
-  { id: "color-picker", name: "Color Picker", description: "Pick a color and copy its HEX value.", category: "Everyday", icon: "◒", tone: "peach", type: "color" }
+  { id: "color-picker", name: "Color Picker", description: "Pick and convert HEX, RGB, HSL and HSV colors.", category: "Design", icon: "◒", tone: "peach", type: "color" },
+  { id: "palette-generator", name: "Palette Generator", description: "Create color harmonies, shades, tints and scales.", category: "Design", icon: "◉", tone: "lilac", type: "design", action: "palette-generator" },
+  { id: "gradient-generator", name: "Gradient Generator", description: "Build linear, radial and conic CSS gradients.", category: "Design", icon: "◒", tone: "blue", type: "design", action: "gradient-generator" },
+  { id: "css-shadow", name: "Shadow Generator", description: "Compose layered CSS box shadows with a live preview.", category: "Design", icon: "▱", tone: "peach", type: "design", action: "css-shadow" },
+  { id: "border-radius", name: "Border Radius", description: "Tune each corner and copy the CSS radius.", category: "Design", icon: "▢", tone: "yellow", type: "design", action: "border-radius" },
+  { id: "contrast-checker", name: "Contrast Checker", description: "Check WCAG contrast ratios for text and UI colors.", category: "Design", icon: "◐", tone: "green", type: "design", action: "contrast-checker" },
+  { id: "type-scale", name: "Type Scale", description: "Generate a modular typographic scale as CSS.", category: "Design", icon: "Aa", tone: "lilac", type: "design", action: "type-scale" },
+  { id: "font-pairing", name: "Font Pairing", description: "Preview heading and body font combinations.", category: "Design", icon: "A", tone: "blue", type: "design", action: "font-pairing" },
+  { id: "font-preview", name: "Font Preview", description: "Preview local font files with a specimen.", category: "Design", icon: "Aa", tone: "peach", type: "design", action: "font-preview" },
+  { id: "svg-viewer", name: "SVG Viewer", description: "Preview and inspect an SVG safely.", category: "Design", icon: "◇", tone: "lilac", type: "design", action: "svg-viewer" },
+  { id: "svg-optimizer", name: "SVG Optimizer", description: "Minify SVG markup and remove editor metadata.", category: "Design", icon: "◇", tone: "green", type: "design", action: "svg-optimizer" },
+  { id: "svg-to-png", name: "SVG to PNG", description: "Rasterize SVG artwork to PNG at a chosen size.", category: "Design", icon: "▧", tone: "blue", type: "design", action: "svg-to-png" },
+  { id: "svg-inspector", name: "SVG Inspector", description: "Inspect SVG dimensions, elements and safety.", category: "Design", icon: "⌕", tone: "yellow", type: "design", action: "svg-inspector" },
+  { id: "spacing-calculator", name: "Spacing Calculator", description: "Convert px and rem and generate spacing tokens.", category: "Design", icon: "↕", tone: "peach", type: "design", action: "spacing-calculator" },
+  { id: "text-shadow-generator", name: "Text Shadow Generator", description: "Build layered, 3D and neo-brutal text shadows.", category: "Design", icon: "T", tone: "lilac", type: "design", action: "text-shadow-generator" },
+  { id: "glassmorphism-generator", name: "Glassmorphism Generator", description: "Create frosted-glass surfaces with backdrop blur.", category: "Design", icon: "▢", tone: "blue", type: "design", action: "glassmorphism-generator" },
+  { id: "neumorphism-generator", name: "Neumorphism Generator", description: "Generate soft UI surfaces in raised or pressed styles.", category: "Design", icon: "◒", tone: "peach", type: "design", action: "neumorphism-generator" },
+  { id: "neo-brutalism-generator", name: "Neo-Brutalism Generator", description: "Build bold borders, hard shadows and tactile states.", category: "Design", icon: "▰", tone: "yellow", type: "design", action: "neo-brutalism-generator" },
+  { id: "css-button-generator", name: "CSS Button Generator", description: "Generate button styles with hover states.", category: "Design", icon: "▰", tone: "green", type: "design", action: "css-button-generator" },
+  { id: "css-blob-generator", name: "CSS Blob Generator", description: "Create organic shapes using border-radius CSS.", category: "Design", icon: "◌", tone: "lilac", type: "design", action: "css-blob-generator" },
+  { id: "css-noise-generator", name: "CSS Noise Generator", description: "Make a grain texture with a tiny inline SVG.", category: "Design", icon: "▦", tone: "blue", type: "design", action: "css-noise-generator" },
+  { id: "clamp-generator", name: "CSS clamp() Generator", description: "Create fluid sizes between viewport widths.", category: "Design", icon: "↔", tone: "peach", type: "design", action: "clamp-generator" },
+  { id: "responsive-font-calculator", name: "Responsive Font Calculator", description: "Calculate a fluid font-size clamp() value.", category: "Design", icon: "Aa", tone: "yellow", type: "design", action: "responsive-font-calculator" },
+  { id: "color-blindness-simulator", name: "Color Blindness Simulator", description: "Preview an image with common color-vision filters.", category: "Design", icon: "◐", tone: "green", type: "design", action: "color-blindness-simulator" },
+  { id: "background-generator", name: "Background Generator", description: "Create gradient, mesh, noise and patterned wallpapers.", category: "Design", icon: "▧", tone: "lilac", type: "design", action: "background-generator" },
+  { id: "mesh-gradient-generator", name: "Mesh Gradient Generator", description: "Blend multiple colors into a soft mesh gradient.", category: "Design", icon: "◒", tone: "blue", type: "design", action: "mesh-gradient-generator" },
+  { id: "pattern-generator", name: "Pattern Generator", description: "Create dot, grid, stripe and check patterns.", category: "Design", icon: "▦", tone: "peach", type: "design", action: "pattern-generator" },
+  { id: "noise-texture-generator", name: "Noise Texture Generator", description: "Generate and download grainy textures as PNG.", category: "Design", icon: "▦", tone: "yellow", type: "design", action: "noise-texture-generator" },
+  { id: "css-pattern-generator", name: "CSS Pattern Generator", description: "Build repeating patterns as CSS backgrounds.", category: "Design", icon: "▦", tone: "green", type: "design", action: "css-pattern-generator" },
+  { id: "px-rem-converter", name: "px ⇄ rem / em Converter", description: "Convert pixels, rem and em using any root size.", category: "Design", icon: "↔", tone: "lilac", type: "design", action: "px-rem-converter" },
+  { id: "viewport-calculator", name: "Viewport Unit Calculator", description: "Convert vw, vh, vmin and vmax to pixels.", category: "Design", icon: "▣", tone: "blue", type: "design", action: "viewport-calculator" },
+  { id: "grid-calculator", name: "8px Grid Calculator", description: "Snap measurements to an 8-point or custom grid.", category: "Design", icon: "▦", tone: "peach", type: "design", action: "grid-calculator" },
+  { id: "golden-ratio", name: "Golden Ratio Calculator", description: "Split dimensions by φ and build a type scale.", category: "Design", icon: "φ", tone: "yellow", type: "design", action: "golden-ratio" },
+  { id: "color-extractor", name: "Color Extractor", description: "Find dominant colors in a local image.", category: "Design", icon: "◉", tone: "green", type: "design", action: "color-extractor" },
+  { id: "palette-from-image", name: "Palette from Image", description: "Create a CSS-ready palette from a photo.", category: "Design", icon: "◉", tone: "lilac", type: "design", action: "palette-from-image" },
+  { id: "favicon-generator", name: "Favicon Generator", description: "Create a favicon pack of PNG sizes and web app metadata from a logo.", category: "Design", icon: "▣", tone: "blue", type: "design", action: "favicon-generator" },
+  { id: "text-favicon", name: "Letter / Emoji Favicon", description: "Make a favicon from text, initials or an emoji.", category: "Design", icon: "A", tone: "peach", type: "design", action: "text-favicon" },
+  { id: "sprite-sheet-generator", name: "Sprite Sheet Generator", description: "Pack local images into a PNG sprite sheet.", category: "Design", icon: "▦", tone: "yellow", type: "design", action: "sprite-sheet-generator" },
+  { id: "placeholder-image", name: "Placeholder Image Generator", description: "Create dummy images as PNG, JPG, WebP or SVG.", category: "Design", icon: "▧", tone: "green", type: "design", action: "placeholder-image" },
+  { id: "css-formatter", name: "CSS Formatter", description: "Beautify CSS rules and media queries.", category: "Design", icon: "{ }", tone: "lilac", type: "design", action: "css-formatter" },
+  { id: "css-playground", name: "CSS Playground", description: "Try CSS on a safe live HTML preview.", category: "Design", icon: "▱", tone: "blue", type: "design", action: "css-playground" },
+  { id: "code-to-image", name: "Code to Image", description: "Create a highlighted code screenshot for sharing.", category: "Design", icon: "▧", tone: "peach", type: "design", action: "code-to-image" },
+  { id: "lorem-ipsum", name: "Lorem Ipsum", description: "Generate placeholder paragraphs, sentences or words.", category: "Design", icon: "¶", tone: "yellow", type: "design", action: "lorem-ipsum" },
+  { id: "aspect-ratio", name: "Aspect Ratio Calculator", description: "Calculate and scale dimensions by ratio.", category: "Design", icon: "⤢", tone: "green", type: "design", action: "aspect-ratio" },
+  { id: "dpi-calculator", name: "DPI & Print Size", description: "Convert pixels, inches and DPI for printing.", category: "Design", icon: "⤢", tone: "lilac", type: "design", action: "dpi-calculator" }
 ];
 
-const categoryNames = ["All tools", "Images", "PDF", "Text", "Developer", "Data", "Everyday"];
+const categoryNames = ["All tools", "Images", "PDF", "Text", "Developer", "Data", "Design", "Everyday"];
 document.querySelectorAll(".collection-nav [data-category]").forEach((item) => {
   const count = tools.filter((tool) => tool.category === item.dataset.category).length;
   const badge = item.querySelector(".nav-count");
@@ -227,9 +273,12 @@ async function detectFileFormat(file) {
     pdf: ["PDF", "pdf"], png: ["PNG image", "image"], jpg: ["JPEG image", "image"], jpeg: ["JPEG image", "image"],
     gif: ["GIF image", "image"], webp: ["WebP image", "image"], bmp: ["BMP image", "image"], svg: ["SVG image", "image"],
     json: ["JSON document", "json"], csv: ["CSV spreadsheet", "csv"], txt: ["Plain text", "text"], log: ["Text log", "text"],
-    md: ["Markdown document", "markdown"], markdown: ["Markdown document", "markdown"], html: ["HTML document", "html"], htm: ["HTML document", "html"]
+    md: ["Markdown document", "markdown"], markdown: ["Markdown document", "markdown"], html: ["HTML document", "html"], htm: ["HTML document", "html"],
+    svg: ["SVG image", "svg"], woff: ["WOFF font", "font"], woff2: ["WOFF2 font", "font"], ttf: ["TrueType font", "font"], otf: ["OpenType font", "font"]
   };
   if (formats[extension]) return { name: formats[extension][0], family: formats[extension][1], evidence: "file extension (signature not detected)" };
+  if (["font/woff", "font/woff2", "font/ttf", "font/otf", "application/font-sfnt"].includes(file.type)) return { name: "Font file", family: "font", evidence: "browser MIME type" };
+  if (file.type === "image/svg+xml") return { name: "SVG image", family: "svg", evidence: "browser MIME type" };
   if (file.type.startsWith("image/")) return { name: `${file.type} image`, family: "image", evidence: "browser MIME type" };
   if (file.type === "application/pdf") return { name: "PDF (unverified)", family: "pdf", evidence: "browser MIME type; signature not detected" };
 
@@ -252,12 +301,14 @@ function getSuggestedTools(format) {
     pdf: ["pdf-viewer", "pdf-info", "pdf-to-images", "pdf-to-text", "pdf-compress"],
     json: ["json-formatter"],
     csv: ["csv-preview", "xlsx-to-pdf"],
-    text: ["text-analyzer", "text-to-pdf", "case-converter"],
-    markdown: ["markdown-to-pdf", "text-analyzer", "text-to-pdf"],
-    html: ["html-to-pdf"],
+    text: ["text-analyzer", "text-word-counter", "text-text-cleaner", "text-to-pdf", "case-converter"],
+    markdown: ["text-markdown-editor", "text-markdown-preview", "text-markdown-to-html", "text-markdown-formatter", "markdown-to-pdf", "text-analyzer", "text-to-pdf"],
+    html: ["text-html-to-markdown", "text-strip-html-tags", "html-to-pdf"],
     docx: ["docx-to-pdf"],
     pptx: ["pptx-to-pdf"],
-    xlsx: ["xlsx-to-pdf"]
+    xlsx: ["xlsx-to-pdf"],
+    svg: ["svg-viewer", "svg-inspector", "svg-optimizer", "svg-to-png"],
+    font: ["font-preview"]
   };
   return (ids[format.family] || []).map((id) => tools.find((tool) => tool.id === id)).filter(Boolean);
 }
@@ -336,7 +387,9 @@ function openTool(tool, file) {
       const text = area.value;
       const words = text.trim() ? text.trim().split(/\s+/).length : 0;
       const lines = text ? text.split(/\r\n|\r|\n/).length : 0;
-      const values = [["Words", words], ["Characters", text.length], ["Lines", lines], ["Read time", `${Math.max(1, Math.ceil(words / 220))} min`]];
+      const sentences = (text.match(/[.!?]+(?=\s|$)/g) || []).length || (words ? 1 : 0);
+      const paragraphs = text.trim() ? text.trim().split(/\r?\n\s*\r?\n/).filter(Boolean).length : 0;
+      const values = [["Words", words], ["Sentences", sentences], ["Paragraphs", paragraphs], ["Characters", text.length], ["Lines", lines], ["Read time", `${words ? Math.ceil(words / 220) : 0} min`]];
       document.getElementById("textStats").innerHTML = values.map(([label, value]) => `<div class="counter-stat"><strong>${value}</strong><span>${label}</span></div>`).join("");
     };
     area.addEventListener("input", update);
@@ -435,13 +488,47 @@ function openTool(tool, file) {
     imageInput.addEventListener("change", () => { if (imageInput.files[0]) loadImage(imageInput.files[0], tool.type, tool.action); });
     if (file && file.type.startsWith("image/")) loadImage(file, tool.type, tool.action);
   } else if (tool.type === "color") {
-    dialogBody.innerHTML = intro + `<div class="field-row"><div class="field-group"><label class="field-label" for="colorInput">Choose a color</label><input class="field" style="height:64px;padding:5px" type="color" id="colorInput" value="#7866dc"></div><div class="field-group"><label class="field-label" for="colorHex">HEX value</label><input class="field" id="colorHex" value="#7866dc" spellcheck="false"><div class="tool-actions"><button class="action-button primary" id="copyColor">Copy HEX</button></div></div></div><div id="colorSwatch" style="height:75px;border-radius:8px;background:#7866dc"></div>`;
+    dialogBody.innerHTML = intro + `<div class="field-row"><div class="field-group"><label class="field-label" for="colorInput">Choose a color</label><input class="field" style="height:64px;padding:5px" type="color" id="colorInput" value="#7866dc"></div><div class="field-group"><label class="field-label" for="colorHex">HEX value</label><input class="field" id="colorHex" value="#7866dc" spellcheck="false"><div class="tool-actions"><button class="action-button primary" id="copyColor">Copy HEX</button></div></div></div><div id="colorSwatch" style="height:75px;border-radius:8px;background:#7866dc"></div><div class="output-box" id="colorConversions" aria-live="polite"></div>`;
     const picker = document.getElementById("colorInput"), hex = document.getElementById("colorHex"), swatch = document.getElementById("colorSwatch");
-    picker.addEventListener("input", () => { hex.value = picker.value; swatch.style.background = picker.value; });
-    hex.addEventListener("input", () => { if (/^#[0-9a-f]{6}$/i.test(hex.value)) { picker.value = hex.value; swatch.style.background = hex.value; } });
+    const updateColor = () => {
+      if (!/^#[0-9a-f]{6}$/i.test(hex.value)) {
+        document.getElementById("colorConversions").textContent = "Enter a valid six-digit HEX color.";
+        return;
+      }
+      const value = hex.value.toLowerCase();
+      const [r, g, b] = [1, 3, 5].map((index) => parseInt(value.slice(index, index + 2), 16));
+      const [red, green, blue] = [r, g, b].map((channel) => channel / 255);
+      const max = Math.max(red, green, blue), min = Math.min(red, green, blue), delta = max - min;
+      let hue = 0, saturationHsl = 0, saturationHsv = max ? delta / max : 0;
+      const lightness = (max + min) / 2;
+      if (delta) {
+        if (max === red) hue = ((green - blue) / delta) % 6;
+        else if (max === green) hue = (blue - red) / delta + 2;
+        else hue = (red - green) / delta + 4;
+        hue = (hue * 60 + 360) % 360;
+        saturationHsl = delta / (1 - Math.abs(2 * lightness - 1));
+      }
+      const converted = [
+        `RGB: rgb(${r}, ${g}, ${b})`,
+        `HSL: hsl(${Math.round(hue)} ${Math.round(saturationHsl * 100)}% ${Math.round(lightness * 100)}%)`,
+        `HSV: hsv(${Math.round(hue)} ${Math.round(saturationHsv * 100)}% ${Math.round(max * 100)}%)`
+      ];
+      document.getElementById("colorConversions").textContent = converted.join("\n");
+      picker.value = value;
+      swatch.style.background = value;
+    };
+    picker.addEventListener("input", () => { hex.value = picker.value; updateColor(); });
+    hex.addEventListener("input", updateColor);
     document.getElementById("copyColor").addEventListener("click", () => copyText(hex.value));
+    updateColor();
   } else if (tool.type === "pdf") {
     openPdfTool(tool, file);
+  } else if (tool.type === "design") {
+    window.openDesignTool(tool, file);
+  } else if (tool.type === "image-suite") {
+    window.openImageSuiteTool(tool, file);
+  } else if (tool.type === "text-suite") {
+    window.openTextTool(tool, file);
   }
 }
 

@@ -9,6 +9,33 @@ not uploaded.
 Dropping a file detects common formats from signatures, MIME types, and file
 extensions, then offers relevant tools for the detected format.
 
+The Design collection includes local browser-based equivalents for all 45
+tools listed in JellyKit's Design category. It covers color conversion and
+contrast, palettes, CSS generators and calculators, SVG inspection and export,
+local font and image previews, favicon and sprite assets, and placeholder
+graphics. Canvas exports are limited to 4096 pixels per side. The CSS
+playground runs in a sandbox and blocks external URLs and imports.
+
+The Images collection includes all 99 tools listed in JellyKit's Images
+category. It combines Morrow's image utilities with local canvas workflows for
+batch conversion and resizing, metadata inspection/removal, image effects,
+mockups, layouts, GIF creation and frame extraction, icons, captions, and
+background removal. Image files are processed on-device. Canvas operations
+are limited to 12,000 pixels per side and 24 megapixels; batch inputs are
+limited to 100 images and 250 MB total. GIF output uses a compact 3-3-2 color
+palette, so it may show banding compared with full-color GIF encoders. AVIF
+decoding and camera access depend on browser support; webcam access also
+requires permission and HTTPS or localhost. SVG/PDF-related entries in Images
+reuse the corresponding Design/PDF tool.
+
+The Text collection includes all 69 tools listed in JellyKit's Text category.
+It covers text cleanup and analysis, case transforms, extraction, Markdown and
+HTML conversion, diffs, Unicode styles and inspection, redaction, and
+password-based text encryption. Markdown previews escape raw HTML and only
+render safe web links. Text encryption uses Web Crypto (PBKDF2 and AES-GCM);
+the LaTeX entry edits and exports source but does not bundle the TeX Live PDF
+compiler. PDF and image entries reuse their existing collection handlers.
+
 Generated PDFs and image/text exports can be previewed before downloading.
 Watermarks support a centered stamp or repeated diagonal pattern, adjustable
 text size and opacity, and selected-page ranges. Page tools include splitting,
@@ -33,8 +60,8 @@ password/encryption operations and the full LaTeX compiler.
 
 ## Deploy to Vercel
 
-1. Push `index.html`, `styles.css`, `app.js`, and `vercel.json` to a GitHub
-   repository.
+1. Push `index.html`, `styles.css`, `app.js`, `design-tools.js`,
+   `image-tools.js`, `text-tools.js`, and `vercel.json` to a GitHub repository.
 2. In Vercel, create a project and import that repository.
 3. Use the **Other** framework preset. Leave the build and install commands
    blank, and set the output directory to `.`.
